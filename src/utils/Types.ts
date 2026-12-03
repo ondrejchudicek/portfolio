@@ -25,3 +25,10 @@ export interface AppState {
   projectsType: string;
   projectID: number;
 }
+
+export interface Navigation {
+  mainMenu: () => void;
+  aboutMe: () => void;
+  projectList: (projectType: string) => void;
+  project: (projectID: number) => void;
+}

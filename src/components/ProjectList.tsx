@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import Title from './Title';
-import { useSetContentContext } from '../utils/Contexts';
-import { Content, type Project } from '../utils/Types';
+import { useNavigationContext } from '../utils/Contexts';
+import { ProjectsType, type Project } from '../utils/Types';
 
 function Card({
   image,
@@ -34,7 +34,7 @@ function Card({
 }
 
 function Grid({ projects, type }: { projects: Project[]; type: string }) {
-  const setContent = useSetContentContext();
+  const navigation = useNavigationContext();
 
   return (
     <div className="w-full grid grid-cols-2 gap-10">
@@ -44,7 +44,7 @@ function Grid({ projects, type }: { projects: Project[]; type: string }) {
             project.type.includes(type)) && (
             <Card
               image={project.images[0]}
-              onClick={() => setContent(Content.projectDetails)}
+              onClick={() => navigation.project(project.id)}
               title={project.title}
               desc={project.shortDescription}
               key={project.id}
@@ -56,17 +56,25 @@ function Grid({ projects, type }: { projects: Project[]; type: string }) {
 }
 
 export default function ProjectList({
-  title,
   projects,
   type,
 }: {
-  title: string;
   projects: Project[];
   type: string;
 }) {
+  const title = () => {
+    switch (type) {
+      case ProjectsType.web:
+        return 'My web projects';
+      case ProjectsType.gd:
+        return 'My graphic design projects';
+      case ProjectsType.photo:
+        return 'My photography';
+    }
+  };
   return (
     <div className="w-full max-w-200 h-fit flex flex-col gap-y-1 p-(--padding)">
-      <Title>{title}</Title>
+      <Title>{title()}</Title>
       <Grid projects={projects} type={type} />
     </div>
   );

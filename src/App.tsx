@@ -4,10 +4,15 @@ import MainMenu from './components/MainMenu';
 import ProjectList from './components/ProjectList';
 import ProjectDetails from './components/ProjectDetails';
 import AboutMe from './components/AboutMe';
-import { Content, ProjectsType, type AppState } from './utils/Types';
-import { SetContentContext } from './utils/Contexts';
+import {
+  Content,
+  ProjectsType,
+  type AppState,
+  type Navigation,
+} from './utils/Types';
+import { NavigationContext } from './utils/Contexts';
 
-const PROJECTS = await (await fetch('/projects.json')).json();
+const projects = await (await fetch('/projects.json')).json();
 
 function App() {
   const [appState, setAppState] = useState<AppState>({
@@ -46,6 +51,13 @@ function App() {
     }));
   }
 
+  const navigation: Navigation = {
+    mainMenu: openMainMenu,
+    aboutMe: openAboutMe,
+    projectList: openProjectList,
+    project: openProject,
+  };
+
   function displayContent() {
     switch (appState.content) {
       case Content.mainMenu:
@@ -54,18 +66,13 @@ function App() {
         return (
           <ProjectList
             title={'This needs to change dynamically'}
-            projects={PROJECTS}
-            type={ProjectsType.gd}
+            projects={projects}
+            type={appState.projectsType}
           />
         );
       case Content.projectDetails:
-        return (
-          <ProjectDetails
-            title="Project title"
-            image="/images/ph.jpg"
-            desc="dfuivagsfg  a ifghajikdsuy gfuas hjkjkfasgh uidgjhka fkaghsdkufghjak kfasiduf ghiuasd ifuhisdhfouhasud luhds"
-          />
-        );
+        // redo this to actually go through projects and lookup id
+        return <ProjectDetails project={projects[appState.projectID]} />;
       case Content.aboutMe:
         return <AboutMe />;
       default:
@@ -74,9 +81,9 @@ function App() {
   }
 
   return (
-    <SetContentContext.Provider value={setContent}>
+    <NavigationContext.Provider value={navigation}>
       {displayContent()}
-    </SetContentContext.Provider>
+    </NavigationContext.Provider>
   );
 }
 

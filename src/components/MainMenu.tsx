@@ -1,15 +1,15 @@
 import { useEffect, useState } from 'react';
 import ImageWithText from './ImageWithText';
 import Title from './Title';
-import { useSetContentContext } from '../utils/Contexts';
-import { Content } from '../utils/Types';
+import { useNavigationContext } from '../utils/Contexts';
+import { Content, ProjectsType } from '../utils/Types';
 
 export default function MainMenu() {
   const toPrint =
     'I am a graphic designer, photographer and programmer and I combine my experience to build websites. I mainly focus on the complete front-end process – design, implementation, graphical and photography content and user testing. Im happy to show some of my projects.';
   const [count, setCount] = useState(0);
   const [isCursorDisplayed, setIsCursorDisplayed] = useState(false);
-  const setContent = useSetContentContext();
+  const navigation = useNavigationContext();
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -51,19 +51,19 @@ export default function MainMenu() {
         <ImageWithText
           src="/images/ph.jpg"
           title="| Webdev |"
-          onClick={() => setContent(Content.projectList)}
+          onClick={() => navigation.projectList(ProjectsType.web)}
           tw="w-50 h-50"
         />
         <ImageWithText
           src="/images/ph.jpg"
           title="| Ghraphic Design |"
-          onClick={() => setContent(Content.projectList)}
+          onClick={() => navigation.projectList(ProjectsType.gd)}
           tw="w-50 h-50"
         />
         <ImageWithText
           src="/images/ph.jpg"
           title="| Photography |"
-          onClick={() => setContent(Content.projectList)}
+          onClick={() => navigation.projectList(ProjectsType.photo)}
           tw="w-50 h-50"
         />
       </div>

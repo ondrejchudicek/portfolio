@@ -4,17 +4,16 @@ import {
   type Dispatch,
   type SetStateAction,
 } from 'react';
+import { type Navigation } from './Types.ts';
 
-export const SetContentContext = createContext<{
-  (content: string): void;
-} | null>(null);
+export const NavigationContext = createContext<Navigation | null>(null);
 
-export function useSetContentContext() {
-  const context = useContext(SetContentContext);
+export function useNavigationContext() {
+  const context = useContext(NavigationContext);
 
   if (context === null) {
     throw new Error(
-      'useSetContentContext must be used inside SetContentContext.Provider',
+      'useNavigationContext must be used inside NavigationContext.Provider',
     );
   }
 
