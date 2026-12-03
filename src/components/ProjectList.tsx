@@ -2,6 +2,7 @@ import { useState } from 'react';
 import Title from './Title';
 import { useNavigationContext } from '../utils/Contexts';
 import { ProjectsType, type Project } from '../utils/Types';
+import GoUp from './GoUp';
 
 function Card({
   image,
@@ -76,6 +77,7 @@ export default function ProjectList({
     <div className="w-full max-w-200 h-fit flex flex-col gap-y-1 p-(--padding)">
       <Title>{title()}</Title>
       <Grid projects={projects} type={type} />
+      <GoUp />
     </div>
   );
 }

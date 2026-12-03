@@ -1,4 +1,5 @@
 import type { Project } from '../utils/Types';
+import GoUp from './GoUp';
 import Title from './Title';
 
 function Card({ image, desc }: { image: string; desc: string }) {
@@ -15,6 +16,7 @@ export default function ProjectDetails({ project }: { project: Project }) {
     <div className="w-full max-w-200 h-fit flex flex-col gap-y-1 p-(--padding)">
       <Title>{project.title}</Title>
       <Card image={project.images[0]} desc={project.descriptions[0]} />
+      <GoUp />
     </div>
   );
 }

@@ -31,4 +31,5 @@ export interface Navigation {
   aboutMe: () => void;
   projectList: (projectType: string) => void;
   project: (projectID: number) => void;
+  up: () => void;
 }

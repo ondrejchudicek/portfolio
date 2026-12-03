@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import './App.css';
 import MainMenu from './components/MainMenu';
 import ProjectList from './components/ProjectList';
@@ -9,10 +9,11 @@ import {
   ProjectsType,
   type AppState,
   type Navigation,
+  type Project,
 } from './utils/Types';
 import { NavigationContext } from './utils/Contexts';
 
-const projects = await (await fetch('/projects.json')).json();
+const projects: Project[] = await (await fetch('/projects.json')).json();
 
 function App() {
   const [appState, setAppState] = useState<AppState>({
@@ -51,11 +52,26 @@ function App() {
     }));
   }
 
+  function goUp() {
+    setAppState((prev) => {
+      const content =
+        prev.content === Content.projectDetails
+          ? Content.projectList
+          : Content.mainMenu;
+
+      return {
+        ...prev,
+        content: content,
+      };
+    });
+  }
+
   const navigation: Navigation = {
     mainMenu: openMainMenu,
     aboutMe: openAboutMe,
     projectList: openProjectList,
     project: openProject,
+    up: goUp,
   };
 
   function displayContent() {
@@ -63,16 +79,14 @@ function App() {
       case Content.mainMenu:
         return <MainMenu />;
       case Content.projectList:
-        return (
-          <ProjectList
-            title={'This needs to change dynamically'}
-            projects={projects}
-            type={appState.projectsType}
-          />
-        );
+        return <ProjectList projects={projects} type={appState.projectsType} />;
       case Content.projectDetails:
-        // redo this to actually go through projects and lookup id
-        return <ProjectDetails project={projects[appState.projectID]} />;
+        for (let i = 0; i < projects.length; i++) {
+          if (projects[i].id === appState.projectID) {
+            return <ProjectDetails project={projects[i]} />;
+          }
+        }
+        return <ProjectList projects={projects} type={appState.projectsType} />;
       case Content.aboutMe:
         return <AboutMe />;
       default:

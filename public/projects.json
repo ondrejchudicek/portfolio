@@ -24,8 +24,8 @@
         "images": ["/images/ph.jpg", "/images/ph.jpg"],
         "type": ["web", "gd"]
     },{
-        "id": 2,
-        "title": "Example project 2",
+        "id": 10,
+        "title": "Example project 10",
         "shortDescription": "Short description to showcase the possibilities of this webpage",
         "descriptions": [
             "Part of description to showcase the possibilities of this webpage",
