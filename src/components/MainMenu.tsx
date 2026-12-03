@@ -1,11 +1,15 @@
 import { useEffect, useState } from 'react';
 import ImageWithText from './ImageWithText';
+import Title from './Title';
+import { useSetContentContext } from '../utils/Contexts';
+import { Content } from '../utils/Types';
 
 export default function MainMenu() {
   const toPrint =
-    'Im am a graphic designer, photographer and programmer and I combine my experience in building websites. I mainly focus on the complete front-end process – design, implementation, graphical and photography content and user testing. Im happy to show some of my projects.';
+    'I am a graphic designer, photographer and programmer and I combine my experience to build websites. I mainly focus on the complete front-end process – design, implementation, graphical and photography content and user testing. Im happy to show some of my projects.';
   const [count, setCount] = useState(0);
   const [isCursorDisplayed, setIsCursorDisplayed] = useState(false);
+  const setContent = useSetContentContext();
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -30,11 +34,12 @@ export default function MainMenu() {
     return () => clearInterval(interval);
   }, []);
 
+  // TODO add terminal like loading to images
   return (
-    <div className="w-full max-w-200 h-fit flex flex-col gap-y-1 p-1">
-      <div className="text-4xl pt-20 pb-10">Ondřej Chudíček Portfolio</div>
+    <div className="w-full max-w-200 h-fit flex flex-col gap-y-1 p-(--padding)">
+      <Title>Ondřej Chudíček Portfolio</Title>
       <div className="grid grid-cols-2">
-        <div className="text-left">{`${toPrint.slice(0, count)}${isCursorDisplayed ? '█' : ''}`}</div>
+        <div className="text-left border-b-2">{`${toPrint.slice(0, count)}${isCursorDisplayed ? '█' : ''}`}</div>
         <ImageWithText
           src="/images/ph.jpg"
           title="| About Me |"
@@ -46,19 +51,19 @@ export default function MainMenu() {
         <ImageWithText
           src="/images/ph.jpg"
           title="| Webdev |"
-          onClick={() => {}}
+          onClick={() => setContent(Content.projectList)}
           tw="w-50 h-50"
         />
         <ImageWithText
           src="/images/ph.jpg"
           title="| Ghraphic Design |"
-          onClick={() => {}}
+          onClick={() => setContent(Content.projectList)}
           tw="w-50 h-50"
         />
         <ImageWithText
           src="/images/ph.jpg"
           title="| Photography |"
-          onClick={() => {}}
+          onClick={() => setContent(Content.projectList)}
           tw="w-50 h-50"
         />
       </div>
