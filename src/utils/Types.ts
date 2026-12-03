@@ -5,7 +5,7 @@ export const Content = {
   aboutMe: 'aboutMe',
 };
 
-export const ProjectType = {
+export const ProjectsType = {
   web: 'web',
   gd: 'gd',
   photo: 'photo',
@@ -18,4 +18,10 @@ export interface Project {
   descriptions: string[];
   images: string[];
   type: string | string[];
+}
+
+export interface AppState {
+  content: string;
+  projectsType: string;
+  projectID: number;
 }

@@ -33,19 +33,24 @@ function Card({
   );
 }
 
-function Grid({ projects }: { projects: Project[] }) {
+function Grid({ projects, type }: { projects: Project[]; type: string }) {
   const setContent = useSetContentContext();
 
   return (
     <div className="w-full grid grid-cols-2 gap-10">
-      {projects.map((project) => (
-        <Card
-          image={project.images[0]}
-          onClick={() => setContent(Content.projectDetails)}
-          title={project.title}
-          desc={project.shortDescription}
-        />
-      ))}
+      {projects.map(
+        (project) =>
+          ((typeof project.type === 'string' && project.type === type) ||
+            project.type.includes(type)) && (
+            <Card
+              image={project.images[0]}
+              onClick={() => setContent(Content.projectDetails)}
+              title={project.title}
+              desc={project.shortDescription}
+              key={project.id}
+            />
+          ),
+      )}
     </div>
   );
 }
@@ -53,14 +58,16 @@ function Grid({ projects }: { projects: Project[] }) {
 export default function ProjectList({
   title,
   projects,
+  type,
 }: {
   title: string;
   projects: Project[];
+  type: string;
 }) {
   return (
     <div className="w-full max-w-200 h-fit flex flex-col gap-y-1 p-(--padding)">
       <Title>{title}</Title>
-      <Grid projects={projects} />
+      <Grid projects={projects} type={type} />
     </div>
   );
 }

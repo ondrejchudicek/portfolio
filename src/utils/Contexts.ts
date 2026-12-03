@@ -5,9 +5,9 @@ import {
   type SetStateAction,
 } from 'react';
 
-export const SetContentContext = createContext<Dispatch<
-  SetStateAction<string>
-> | null>(null);
+export const SetContentContext = createContext<{
+  (content: string): void;
+} | null>(null);
 
 export function useSetContentContext() {
   const context = useContext(SetContentContext);
