@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import Title from './Title';
 import { useSetContentContext } from '../utils/Contexts';
-import { Content } from '../utils/Types';
+import { Content, type Project } from '../utils/Types';
 
 function Card({
   image,
@@ -33,62 +33,34 @@ function Card({
   );
 }
 
-function Grid() {
+function Grid({ projects }: { projects: Project[] }) {
   const setContent = useSetContentContext();
 
   return (
     <div className="w-full grid grid-cols-2 gap-10">
-      <Card
-        image="/images/ph.jpg"
-        onClick={() => setContent(Content.projectDetails)}
-        title="ahgiogaopfd"
-        desc="ahvbjhdsbva fvgahsiougdvuhjgadsk  vaigs dovgag"
-      />
-      <Card
-        image="/images/ph.jpg"
-        onClick={() => {}}
-        title="ahgiogaopfd"
-        desc="ahvbjhdsbva fvgahsiougdvuhjgadsk  vaigs dovgag"
-      />
-      <Card
-        image="/images/ph.jpg"
-        onClick={() => {}}
-        title="ahgiogaopfd"
-        desc="ahvbjhdsbva fvgahsiougdvuhjgadsk  vaigs dovgag"
-      />
-      <Card
-        image="/images/ph.jpg"
-        onClick={() => {}}
-        title="ahgiogaopfd"
-        desc="ahvbjhdsbva fvgahsiougdvuhjgadsk  vaigs dovgag"
-      />
-      <Card
-        image="/images/ph.jpg"
-        onClick={() => {}}
-        title="ahgiogaopfd"
-        desc="ahvbjhdsbva fvgahsiougdvuhjgadsk  vaigs dovgag"
-      />
-      <Card
-        image="/images/ph.jpg"
-        onClick={() => {}}
-        title="ahgiogaopfd"
-        desc="ahvbjhdsbva fvgahsiougdvuhjgadsk  vaigs dovgag"
-      />
-      <Card
-        image="/images/ph.jpg"
-        onClick={() => {}}
-        title="ahgiogaopfd"
-        desc="ahvbjhdsbva fvgahsiougdvuhjgadsk  vaigs dovgag"
-      />
+      {projects.map((project) => (
+        <Card
+          image={project.images[0]}
+          onClick={() => setContent(Content.projectDetails)}
+          title={project.title}
+          desc={project.shortDescription}
+        />
+      ))}
     </div>
   );
 }
 
-export default function ProjectList({ title }: { title: string }) {
+export default function ProjectList({
+  title,
+  projects,
+}: {
+  title: string;
+  projects: Project[];
+}) {
   return (
     <div className="w-full max-w-200 h-fit flex flex-col gap-y-1 p-(--padding)">
       <Title>{title}</Title>
-      <Grid />
+      <Grid projects={projects} />
     </div>
   );
 }

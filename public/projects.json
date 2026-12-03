@@ -1,0 +1,27 @@
+[
+    {
+        "id": 1,
+        "title": "Example project",
+        "shortDescription": "Short description to showcase the possibilities of this webpage",
+        "descriptions": [
+            "Part of description to showcase the possibilities of this webpage",
+            "Part of description to showcase the possibilities of this webpage",
+            "Part of description to showcase the possibilities of this webpage",
+            "Part of description to showcase the possibilities of this webpage"
+        ],
+        "images": ["/images/ph.jpg", "/images/ph.jpg"],
+        "type": "web"
+    },{
+        "id": 2,
+        "title": "Example project",
+        "shortDescription": "Short description to showcase the possibilities of this webpage",
+        "descriptions": [
+            "Part of description to showcase the possibilities of this webpage",
+            "Part of description to showcase the possibilities of this webpage",
+            "Part of description to showcase the possibilities of this webpage",
+            "Part of description to showcase the possibilities of this webpage"
+        ],
+        "images": ["/images/ph.jpg", "/images/ph.jpg"],
+        "type": "web"
+    }
+]
