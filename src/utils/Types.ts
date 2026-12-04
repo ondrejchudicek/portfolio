@@ -23,7 +23,8 @@ export interface Project {
 export interface AppState {
   content: string;
   projectsType: string;
-  projectID: number;
+  projectID: number | null;
+  projectIndex: number | null;
 }
 
 export interface Navigation {
@@ -32,4 +33,6 @@ export interface Navigation {
   projectList: (projectType: string) => void;
   project: (projectID: number) => void;
   up: () => void;
+  next: () => void;
+  prev: () => void;
 }

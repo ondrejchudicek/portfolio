@@ -25,7 +25,7 @@ function Card({
       className={`relative w-full aspect-square flex flex-col p-10 gap-y-5`}
     >
       <div
-        className="absolute inset-0 bg-cover bg-center brightness-30"
+        className={`absolute inset-0 bg-cover bg-center ${isHovered ? 'brightness-20' : 'brightness-50'}`}
         style={{ backgroundImage: `url(${image})` }}
       />
       <div className="relative z-10 text-2xl text-left">{title}</div>
@@ -38,7 +38,7 @@ function Grid({ projects, type }: { projects: Project[]; type: string }) {
   const navigation = useNavigationContext();
 
   return (
-    <div className="w-full grid grid-cols-2 gap-10">
+    <div className="w-full grid grid-cols-2 gap-20">
       {projects.map(
         (project) =>
           ((typeof project.type === 'string' && project.type === type) ||
@@ -66,11 +66,11 @@ export default function ProjectList({
   const title = () => {
     switch (type) {
       case ProjectsType.web:
-        return 'My web projects';
+        return 'Web projects';
       case ProjectsType.gd:
-        return 'My graphic design projects';
+        return 'Graphic design';
       case ProjectsType.photo:
-        return 'My photography';
+        return 'Photography';
     }
   };
   return (

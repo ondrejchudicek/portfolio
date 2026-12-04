@@ -1,9 +1,4 @@
-import {
-  createContext,
-  useContext,
-  type Dispatch,
-  type SetStateAction,
-} from 'react';
+import { createContext, useContext } from 'react';
 import { type Navigation } from './Types.ts';
 
 export const NavigationContext = createContext<Navigation | null>(null);

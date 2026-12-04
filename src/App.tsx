@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useMemo, useState } from 'react';
 import './App.css';
 import MainMenu from './components/MainMenu';
 import ProjectList from './components/ProjectList';
@@ -19,8 +19,56 @@ function App() {
   const [appState, setAppState] = useState<AppState>({
     content: Content.mainMenu,
     projectsType: ProjectsType.web,
-    projectID: 1,
+    projectID: null,
+    projectIndex: null,
   });
+
+  function getProjectIndex(id: number) {
+    for (let i = 0; i < projects.length; i++) {
+      if (projects[i].id === id) {
+        return i;
+      }
+    }
+    return null;
+  }
+
+  function getNextProjectIndex(currentIndex: number) {
+    // wraps around
+    for (let i = currentIndex + 1; i < projects.length + currentIndex; i++) {
+      const project = projects[i % projects.length];
+
+      // looks for next project of the same type as currently selected
+      if (
+        (typeof project.type === 'string' &&
+          project.type === appState.projectsType) ||
+        project.type.includes(appState.projectsType)
+      ) {
+        return i % projects.length;
+      }
+    }
+    return currentIndex;
+  }
+
+  function getPrevProjectIndex(currentIndex: number) {
+    // wraps around
+    for (let i = currentIndex - 1 + projects.length; i > currentIndex; i--) {
+      const project = projects[i % projects.length];
+
+      // looks for next project of the same type as currently selected
+      if (
+        (typeof project.type === 'string' &&
+          project.type === appState.projectsType) ||
+        project.type.includes(appState.projectsType)
+      ) {
+        return i % projects.length;
+      }
+    }
+    return currentIndex;
+  }
+
+  function resetScroll() {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
 
   function openProjectList(projectsType: string) {
     setAppState((prev) => ({
@@ -28,14 +76,26 @@ function App() {
       content: Content.projectList,
       projectsType: projectsType,
     }));
+    resetScroll();
   }
 
   function openProject(projectID: number) {
-    setAppState((prev) => ({
-      ...prev,
-      content: Content.projectDetails,
-      projectID: projectID,
-    }));
+    const index = getProjectIndex(projectID);
+
+    if (index !== null) {
+      setAppState((prev) => ({
+        ...prev,
+        content: Content.projectDetails,
+        projectID: projectID,
+        projectIndex: index,
+      }));
+      resetScroll();
+    } else {
+      setAppState((prev) => ({
+        ...prev,
+        projectIndex: null,
+      }));
+    }
   }
 
   function openMainMenu() {
@@ -43,6 +103,7 @@ function App() {
       ...prev,
       content: Content.mainMenu,
     }));
+    resetScroll();
   }
 
   function openAboutMe() {
@@ -50,6 +111,35 @@ function App() {
       ...prev,
       content: Content.aboutMe,
     }));
+    resetScroll();
+  }
+
+  function nextProject() {
+    if (appState.projectIndex !== null) {
+      const nextProjectIndex = getNextProjectIndex(appState.projectIndex);
+
+      setAppState((prev) => ({
+        ...prev,
+        content: Content.projectDetails,
+        projectID: projects[nextProjectIndex].id,
+        projectIndex: nextProjectIndex,
+      }));
+      resetScroll();
+    }
+  }
+
+  function prevProject() {
+    if (appState.projectIndex !== null) {
+      const prevProjectIndex = getPrevProjectIndex(appState.projectIndex);
+
+      setAppState((prev) => ({
+        ...prev,
+        content: Content.projectDetails,
+        projectID: projects[prevProjectIndex].id,
+        projectIndex: prevProjectIndex,
+      }));
+      resetScroll();
+    }
   }
 
   function goUp() {
@@ -64,6 +154,7 @@ function App() {
         content: content,
       };
     });
+    resetScroll();
   }
 
   const navigation: Navigation = {
@@ -72,6 +163,8 @@ function App() {
     projectList: openProjectList,
     project: openProject,
     up: goUp,
+    next: nextProject,
+    prev: prevProject,
   };
 
   function displayContent() {
@@ -81,11 +174,8 @@ function App() {
       case Content.projectList:
         return <ProjectList projects={projects} type={appState.projectsType} />;
       case Content.projectDetails:
-        for (let i = 0; i < projects.length; i++) {
-          if (projects[i].id === appState.projectID) {
-            return <ProjectDetails project={projects[i]} />;
-          }
-        }
+        if (appState.projectIndex !== null)
+          return <ProjectDetails project={projects[appState.projectIndex]} />;
         return <ProjectList projects={projects} type={appState.projectsType} />;
       case Content.aboutMe:
         return <AboutMe />;

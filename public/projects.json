@@ -33,7 +33,7 @@
             "Part of description to showcase the possibilities of this webpage",
             "Part of description to showcase the possibilities of this webpage"
         ],
-        "images": ["/images/ph.jpg", "/images/ph.jpg"],
+        "images": ["/images/phs.jpg", "/images/ph.jpg"],
         "type": ["web", "gd", "photo"]
     }
 ]
