@@ -1,6 +1,6 @@
 import ImageWithText from './ImageWithText';
 import Title from './Title';
-import { useNavigationContext } from '../utils/Contexts';
+import { useIsMobileContext, useNavigationContext } from '../utils/Contexts';
 import { ProjectsType } from '../utils/Types';
 import PrintText from './PrintText';
 
@@ -8,13 +8,18 @@ export default function MainMenu() {
   const toPrint =
     'I am a graphic designer, photographer and programmer and I combine my experience to build websites. I mainly focus on the complete front-end process – design, implementation, graphical and photography content and user testing. Im happy to show some of my projects.';
   const navigation = useNavigationContext();
+  const isMobile = useIsMobileContext();
 
   // TODO add terminal like loading to images
   return (
-    <div className="w-full max-w-200 h-fit flex flex-col gap-y-1 p-(--padding)">
+    <div className="w-full max-w-200 h-fit flex flex-col p-(--padding)">
       <Title>Ondřej Chudíček Portfolio</Title>
-      <div className="grid grid-cols-2">
-        <div className="text-left border-b-2">
+      <div
+        className={
+          isMobile ? 'flex flex-col items-center gap-y-10' : 'grid grid-cols-2'
+        }
+      >
+        <div className={`text-left border-b-2 ${isMobile ? 'min-h-60' : ''}`}>
           <PrintText text={toPrint} />
         </div>
         <ImageWithText
@@ -24,27 +29,32 @@ export default function MainMenu() {
           tw="w-70 h-70 justify-self-end"
         />
       </div>
-      <div className="flex justify-between pt-20 pb-20 gap-x-2 gap-y-2">
+      <div
+        className={
+          isMobile
+            ? 'flex flex-col gap-y-10 items-center pt-10'
+            : 'flex justify-between pt-15'
+        }
+      >
         <ImageWithText
           src="/images/ph.jpg"
-          title="| Webdev |"
-          onClick={() => navigation.projectList(ProjectsType.web)}
-          tw="w-50 h-50"
+          title="| Programming |"
+          onClick={() => navigation.projectList(ProjectsType.prog)}
+          tw={isMobile ? 'w-70 h-70' : 'w-50 h-50'}
         />
         <ImageWithText
           src="/images/ph.jpg"
           title="| Ghraphic Design |"
           onClick={() => navigation.projectList(ProjectsType.gd)}
-          tw="w-50 h-50"
+          tw={isMobile ? 'w-70 h-70' : 'w-50 h-50'}
         />
         <ImageWithText
           src="/images/ph.jpg"
           title="| Photography |"
           onClick={() => navigation.projectList(ProjectsType.photo)}
-          tw="w-50 h-50"
+          tw={isMobile ? 'w-70 h-70' : 'w-50 h-50'}
         />
       </div>
-      <div className="flex justify-evenly p-2 gap-x-2 gap-y-2"></div>
     </div>
   );
 }

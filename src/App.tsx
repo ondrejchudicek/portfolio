@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import './App.css';
 import MainMenu from './components/MainMenu';
 import ProjectList from './components/ProjectList';
@@ -11,16 +11,28 @@ import {
   type Navigation,
   type Project,
 } from './utils/Types';
-import { NavigationContext } from './utils/Contexts';
+import { IsMobileContext, NavigationContext } from './utils/Contexts';
 
 const projects: Project[] = await (await fetch('/projects.json')).json();
 
 function App() {
   const [appState, setAppState] = useState<AppState>({
     content: Content.mainMenu,
-    projectsType: ProjectsType.web,
+    projectsType: ProjectsType.prog,
     projectID: null,
     projectIndex: null,
+  });
+
+  const [isMobile, setIsMobile] = useState<boolean>(
+    window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 1080,
+  );
+
+  window.addEventListener('resize', () => {
+    if (
+      (window.matchMedia('(pointer: coarse)').matches ||
+        window.innerWidth < 1080) !== isMobile
+    )
+      setIsMobile(!isMobile);
   });
 
   function getProjectIndex(id: number) {
@@ -186,7 +198,9 @@ function App() {
 
   return (
     <NavigationContext.Provider value={navigation}>
-      {displayContent()}
+      <IsMobileContext.Provider value={isMobile}>
+        {displayContent()}
+      </IsMobileContext.Provider>
     </NavigationContext.Provider>
   );
 }

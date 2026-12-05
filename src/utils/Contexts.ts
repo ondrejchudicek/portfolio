@@ -14,3 +14,17 @@ export function useNavigationContext() {
 
   return context;
 }
+
+export const IsMobileContext = createContext<boolean | null>(null);
+
+export function useIsMobileContext() {
+  const context = useContext(IsMobileContext);
+
+  if (context === null) {
+    throw new Error(
+      'useIsMobileContext must be used in useIsMobileContext.Provider',
+    );
+  }
+
+  return context;
+}

@@ -6,17 +6,22 @@ export const Content = {
 };
 
 export const ProjectsType = {
-  web: 'web',
+  prog: 'prog',
   gd: 'gd',
   photo: 'photo',
 };
+
+export interface Image {
+  src: string;
+  title: string;
+}
 
 export interface Project {
   id: number;
   title: string;
   shortDescription: string;
   descriptions: string[];
-  images: string[];
+  images: Image[];
   type: string | string[];
 }
 

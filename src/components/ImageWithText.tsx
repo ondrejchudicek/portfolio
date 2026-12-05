@@ -20,6 +20,7 @@ export default function ImageWithText({
         src={src}
         alt={alt}
         className="w-full h-full object-cover brightness-30"
+        loading="lazy"
       />
       <div className="absolute">{title}</div>
     </div>

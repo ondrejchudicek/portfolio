@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import Title from './Title';
-import { useNavigationContext } from '../utils/Contexts';
+import { useIsMobileContext, useNavigationContext } from '../utils/Contexts';
 import { ProjectsType, type Project } from '../utils/Types';
 import GoUp from './GoUp';
 
@@ -9,11 +9,13 @@ function Card({
   onClick,
   title,
   desc,
+  tw,
 }: {
   image: string;
   onClick: () => void;
   title: string;
   desc: string;
+  tw?: string;
 }) {
   const [isHovered, setIsHovered] = useState(false);
 
@@ -22,33 +24,38 @@ function Card({
       onClick={onClick}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className={`relative w-full aspect-square flex flex-col p-10 gap-y-5`}
+      className={`relative w-full aspect-square p-4 gap-y-5 ${tw}`}
     >
       <div
-        className={`absolute inset-0 bg-cover bg-center ${isHovered ? 'brightness-20' : 'brightness-50'}`}
+        className={`absolute inset-0 bg-cover bg-center ${isHovered ? 'brightness-30' : ''}`}
         style={{ backgroundImage: `url(${image})` }}
       />
-      <div className="relative z-10 text-2xl text-left">{title}</div>
-      <div className="relative z-10 text-left">{isHovered && desc}</div>
+      <div className="relative w-full h-full z-10 flex flex-col justify-center text-2xl text-center overflow-hidden">
+        {isHovered && title}
+      </div>
     </div>
   );
 }
 
 function Grid({ projects, type }: { projects: Project[]; type: string }) {
   const navigation = useNavigationContext();
+  const isMobile = useIsMobileContext();
 
   return (
-    <div className="w-full grid grid-cols-2 gap-20">
+    <div
+      className={`w-full ${isMobile ? 'flex flex-col gap-y-10 items-center' : 'grid grid-cols-2 gap-20'}`}
+    >
       {projects.map(
         (project) =>
           ((typeof project.type === 'string' && project.type === type) ||
             project.type.includes(type)) && (
             <Card
-              image={project.images[0]}
+              image={project.images[0].src}
               onClick={() => navigation.project(project.id)}
               title={project.title}
               desc={project.shortDescription}
               key={project.id}
+              tw={isMobile ? 'max-w-[50dvh]' : ''}
             />
           ),
       )}
@@ -65,8 +72,8 @@ export default function ProjectList({
 }) {
   const title = () => {
     switch (type) {
-      case ProjectsType.web:
-        return 'Web projects';
+      case ProjectsType.prog:
+        return 'Programming projects';
       case ProjectsType.gd:
         return 'Graphic design';
       case ProjectsType.photo:
@@ -74,7 +81,7 @@ export default function ProjectList({
     }
   };
   return (
-    <div className="w-full max-w-200 h-fit flex flex-col gap-y-1 p-(--padding)">
+    <div className="w-full max-w-200 h-fit flex flex-col p-(--padding)">
       <Title>{title()}</Title>
       <Grid projects={projects} type={type} />
       <GoUp />

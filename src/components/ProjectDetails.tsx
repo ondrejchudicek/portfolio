@@ -3,33 +3,53 @@ import type { Project } from '../utils/Types';
 import GoUp from './GoUp';
 import Title from './Title';
 
-function Card({ image, desc }: { image: string; desc: string }) {
-  return (
-    <div className="w-full grid grid-cols-2 gap-x-5">
-      <img src={image} alt="" className="w-full h-full object-cover" />
-      <div className="w-full h-fit text-left">{desc}</div>
-    </div>
-  );
-}
 //TODO render other images + decriptions
 //TODO add prev next
 export default function ProjectDetails({ project }: { project: Project }) {
   const navigation = useNavigationContext();
 
   return (
-    <div className="w-full max-w-200 h-fit flex flex-col gap-y-1 p-(--padding)">
+    <div className="w-full max-w-200 h-fit flex flex-col p-(--padding)">
       <Title>{project.title}</Title>
-      <div className="w-full h-100 overflow-hidden flex justify-center">
+      <div className="w-full h-fit pb-15 overflow-hidden flex justify-center">
         <img
-          src={project.images[0]}
+          src={project.images[0].src}
           alt=""
-          className="h-full w-auto object-cover"
+          className="w-full h-auto object-cover"
+          loading="lazy"
         />
       </div>
-      <Card image={project.images[0]} desc={project.descriptions[0]} />
-      <div className="flex justify-between w-full h-fit">
-        <button onClick={navigation.prev}>Previous</button>
-        <button onClick={navigation.next}>Next</button>
+      {project.descriptions.map((description) => {
+        return (
+          <div className="w-full h-fit pb-5 text-left" key={description}>
+            {description}
+          </div>
+        );
+      })}
+      <div className="h-5"></div>
+      {project.images.slice(1, project.images.length).map((image) => {
+        return (
+          <div
+            className="relative w-full h-fit max-h-[90dvh] pt-5 overflow-hidden flex justify-center"
+            key={image.src}
+          >
+            <img
+              className="h-auto w-full object-contain block"
+              src={image.src}
+              alt=""
+              loading="lazy"
+            />
+            {image.title.length > 0 ? (
+              <div className="absolute w-fit h-fit p-2 bottom-0 bg-black/70">
+                {image.title}
+              </div>
+            ) : null}
+          </div>
+        );
+      })}
+      <div className="flex justify-between w-full h-fit pt-15">
+        <button onClick={navigation.prev}>| Previous |</button>
+        <button onClick={navigation.next}>| Next |</button>
       </div>
       <GoUp />
     </div>

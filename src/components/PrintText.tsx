@@ -31,6 +31,6 @@ export default function PrintText({ text, tw }: { text: string; tw?: string }) {
     <div
       className={`${tw}`}
       style={{ whiteSpace: 'pre-line' }}
-    >{`${text.slice(0, count)}${isCursorDisplayed ? '█' : ''}`}</div>
+    >{`${text.slice(0, count)}${isCursorDisplayed ? '\u200B█' : ''}`}</div>
   );
 }

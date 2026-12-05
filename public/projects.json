@@ -1,16 +1,13 @@
 [
     {
         "id": 0,
-        "title": "Example project 0",
-        "shortDescription": "Short description to showcase the possibilities of this webpage",
+        "title": "Folk Costume Database",
+        "shortDescription": "Web app for presenting 3D models.",
         "descriptions": [
-            "Part of description to showcase the possibilities of this webpage",
-            "Part of description to showcase the possibilities of this webpage",
-            "Part of description to showcase the possibilities of this webpage",
-            "Part of description to showcase the possibilities of this webpage"
+            "An interactive platform for presenting and sharing 3D scans of folk costumes, serving as a database for preserving cultural heritage. I utilized my experience from graphic design, UI/UX research and  photography while acquiring new skills in photogrammetry and web development."
         ],
-        "images": ["/images/ph.jpg", "/images/ph.jpg"],
-        "type": "web"
+        "images": [{"src": "/images/folkCostumeDB_0.jpg", "title": ""},{"src": "/images/folkCostumeDB_1.jpg", "title": ""}, {"src": "/images/folkCostumeDB_2.jpg", "title": ""}, {"src": "/images/folkCostumeDB_3.jpg", "title": "Mobile phone layout"}, {"src": "/images/folkCostumeDB_4.jpg", "title": ""}],
+        "type": "prog"
     },{
         "id": 1,
         "title": "Example project 1",
@@ -21,8 +18,8 @@
             "Part of description to showcase the possibilities of this webpage",
             "Part of description to showcase the possibilities of this webpage"
         ],
-        "images": ["/images/ph.jpg", "/images/ph.jpg"],
-        "type": ["web", "gd"]
+        "images": [{"src": "/images/folkCostumeDB_0.jpg", "title": ""},{"src": "/images/folkCostumeDB_1.jpg", "title": ""}, {"src": "/images/folkCostumeDB_2.jpg", "title": ""}, {"src": "/images/folkCostumeDB_3.jpg", "title": "Mobile phone layout"}, {"src": "/images/folkCostumeDB_4.jpg", "title": ""}],
+        "type": ["prog", "gd"]
     },{
         "id": 10,
         "title": "Example project 10",
@@ -33,7 +30,7 @@
             "Part of description to showcase the possibilities of this webpage",
             "Part of description to showcase the possibilities of this webpage"
         ],
-        "images": ["/images/phs.jpg", "/images/ph.jpg"],
-        "type": ["web", "gd", "photo"]
+        "images": [{"src": "/images/folkCostumeDB_0.jpg", "title": ""},{"src": "/images/folkCostumeDB_1.jpg", "title": ""}, {"src": "/images/folkCostumeDB_2.jpg", "title": ""}, {"src": "/images/folkCostumeDB_3.jpg", "title": ""}, {"src": "/images/folkCostumeDB_4.jpg", "title": ""}],
+        "type": ["prog", "gd", "photo"]
     }
 ]
