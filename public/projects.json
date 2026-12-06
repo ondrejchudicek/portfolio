@@ -4,33 +4,33 @@
         "title": "Folk Costume Database",
         "shortDescription": "Web app for presenting 3D models.",
         "descriptions": [
-            "An interactive platform for presenting and sharing 3D scans of folk costumes, serving as a database for preserving cultural heritage. I utilized my experience from graphic design, UI/UX research and  photography while acquiring new skills in photogrammetry and web development."
+            "An interactive platform for presenting and sharing 3D scans of folk costumes, serving as a database for preserving cultural heritage. The project included the design and implementation of the application including the UI design, images and photogrammetry scans.", "The app was originally implemented using vanilla JS, CSS, Express.js and Three.js. I later rebuilt it using React, TS, Tailwind, R3F, Nest.js and PostgreSQL to improve scalability and maintainability. The application was tested on 5 people using an interview, which lead to improvements in intuitive navigation.", "The primary function is displaying costumes. Users can select a model, examine it freely, and toggle the visibility of individual components. The platform also includes interface for uploading new models and a concise tutorial covering the scanning and processing workflow.", "A key part of the project was optimizing the scanning process for common equipment. I conducted a study comparing various techniques and their variables to determine how to achieve the highest-quality scans possible. The scans were reconstructed in RealityScan and the final models were further processed in a 3D software to correct alignment and lighting." 
         ],
-        "images": [{"src": "/images/folkCostumeDB_0.jpg", "title": ""},{"src": "/images/folkCostumeDB_1.jpg", "title": ""}, {"src": "/images/folkCostumeDB_2.jpg", "title": ""}, {"src": "/images/folkCostumeDB_3.jpg", "title": "Mobile phone layout"}, {"src": "/images/folkCostumeDB_4.jpg", "title": ""}],
-        "type": "prog"
+        "images": [{"src": "/images/folkCostumeDB_0.jpg", "title": ""},{"src": "/images/folkCostumeDB_1.jpg", "title": ""}, {"src": "/images/folkCostumeDB_2.jpg", "title": ""}, {"src": "/images/folkCostumeDB_3.jpg", "title": "Mobile phone layout"}, {"src": "/images/folkCostumeDB_4.jpg", "title": "Scanning guide"}],
+        "type": "prog",
+        "links": [{"url": "https://github.com/ondrejchudicek/folkCostumesDB", "title": "GitHub"}, {"url":"https://ondrejchudicek.github.io/costumePresentationAppDemo", "title": "Live Demo" }]
     },{
         "id": 1,
-        "title": "Example project 1",
-        "shortDescription": "Short description to showcase the possibilities of this webpage",
+        "title": "Fashion MNIST Image Classifyer",
+        "shortDescription": "",
         "descriptions": [
-            "Part of description to showcase the possibilities of this webpage",
-            "Part of description to showcase the possibilities of this webpage",
-            "Part of description to showcase the possibilities of this webpage",
-            "Part of description to showcase the possibilities of this webpage"
+            "A small neural network for image classification without the use of advanced libraries or frameworks in C#. It achieved 89.9% accuracy using a 2-layer perceptron with 118k weights."
         ],
         "images": [{"src": "/images/folkCostumeDB_0.jpg", "title": ""},{"src": "/images/folkCostumeDB_1.jpg", "title": ""}, {"src": "/images/folkCostumeDB_2.jpg", "title": ""}, {"src": "/images/folkCostumeDB_3.jpg", "title": "Mobile phone layout"}, {"src": "/images/folkCostumeDB_4.jpg", "title": ""}],
-        "type": ["prog", "gd"]
+        "type": ["prog", "gd"],
+        "links": [{"url": "https://github.com/ondrejchudicek/NeuralNetworkPublic", "title": "GitHub"}] 
     },{
         "id": 10,
         "title": "Example project 10",
         "shortDescription": "Short description to showcase the possibilities of this webpage",
         "descriptions": [
-            "Part of description to showcase the possibilities of this webpage",
-            "Part of description to showcase the possibilities of this webpage",
-            "Part of description to showcase the possibilities of this webpage",
-            "Part of description to showcase the possibilities of this webpage"
+            "Part of description to showcase the possibilities of this webpage4",
+            "Part of description to showcase the possibilities of this webpage5",
+            "Part of description to showcase the possibilities of this webpage6",
+            "Part of description to showcase the possibilities of this webpage7"
         ],
         "images": [{"src": "/images/folkCostumeDB_0.jpg", "title": ""},{"src": "/images/folkCostumeDB_1.jpg", "title": ""}, {"src": "/images/folkCostumeDB_2.jpg", "title": ""}, {"src": "/images/folkCostumeDB_3.jpg", "title": ""}, {"src": "/images/folkCostumeDB_4.jpg", "title": ""}],
-        "type": ["prog", "gd", "photo"]
+        "type": ["prog", "gd", "photo"],
+        "links": []
     }
 ]

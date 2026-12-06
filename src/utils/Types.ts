@@ -16,6 +16,11 @@ export interface Image {
   title: string;
 }
 
+export interface Link {
+  url: string;
+  title: string;
+}
+
 export interface Project {
   id: number;
   title: string;
@@ -23,6 +28,7 @@ export interface Project {
   descriptions: string[];
   images: Image[];
   type: string | string[];
+  links: Link[];
 }
 
 export interface AppState {

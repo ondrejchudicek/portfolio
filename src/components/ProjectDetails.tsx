@@ -27,6 +27,17 @@ export default function ProjectDetails({ project }: { project: Project }) {
         );
       })}
       <div className="h-5"></div>
+      {project.links.length > 0 ? (
+        <div className="w-full h-fit flex flex-row flex-wrap justify-center gap-x-10 pb-5">
+          {project.links.map((link) => {
+            return (
+              <div className="h-fit w-fit" key={link.title}>
+                <a href={link.url}>| {link.title} |</a>
+              </div>
+            );
+          })}
+        </div>
+      ) : null}
       {project.images.slice(1, project.images.length).map((image) => {
         return (
           <div
