@@ -3,6 +3,8 @@ import type { Project, Image, Link } from '../utils/Types';
 import GoUp from './GoUp';
 import Title from './Title';
 
+const BASE = import.meta.env.BASE_URL;
+
 //TODO render other images + decriptions
 //TODO add prev next
 export default function ProjectDetails({ project }: { project: Project }) {
@@ -37,7 +39,7 @@ export default function ProjectDetails({ project }: { project: Project }) {
         >
           <img
             className="h-auto w-full object-contain block"
-            src={image.src}
+            src={`${BASE}${image.src}`}
             alt=""
             loading="lazy"
           />
@@ -54,7 +56,7 @@ export default function ProjectDetails({ project }: { project: Project }) {
       <Title>{project.title}</Title>
       <div className="w-full h-fit pb-15 overflow-hidden flex justify-center">
         <img
-          src={project.images[0].src}
+          src={`${BASE}${project.images[0].src}`}
           alt=""
           className="w-full h-auto object-cover"
           loading="lazy"

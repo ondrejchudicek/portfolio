@@ -4,6 +4,8 @@ import { useIsMobileContext, useNavigationContext } from '../utils/Contexts';
 import { ProjectsType, type Project } from '../utils/Types';
 import GoUp from './GoUp';
 
+const BASE = import.meta.env.BASE_URL;
+
 function Card({
   image,
   onClick,
@@ -26,7 +28,7 @@ function Card({
     >
       <div
         className={`absolute inset-0 bg-cover bg-center ${isHovered ? 'brightness-30' : ''}`}
-        style={{ backgroundImage: `url(${image})` }}
+        style={{ backgroundImage: `url(${BASE}${image})` }}
       />
       <div className="relative w-full h-full z-10 flex flex-col justify-center text-2xl text-center overflow-hidden">
         {isHovered && title}

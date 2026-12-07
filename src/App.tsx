@@ -14,7 +14,9 @@ import {
 import { IsMobileContext, NavigationContext } from './utils/Contexts';
 import isHex from './utils/isHex';
 
-const projects: Project[] = await (await fetch('/projects.json')).json();
+const BASE = import.meta.env.BASE_URL;
+
+const projects: Project[] = await (await fetch(`${BASE}projects.json`)).json();
 
 function App() {
   const [appState, setAppState] = useState<AppState>({
