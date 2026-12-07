@@ -23,9 +23,9 @@ export default function MainMenu() {
           <PrintText text={toPrint} />
         </div>
         <ImageWithText
-          src="/images/ph.jpg"
+          src="/images/knezdubjan.jpg"
           title="| About Me |"
-          onClick={() => {}}
+          onClick={() => navigation.aboutMe()}
           tw="w-70 h-70 justify-self-end"
         />
       </div>
@@ -37,19 +37,19 @@ export default function MainMenu() {
         }
       >
         <ImageWithText
-          src="/images/ph.jpg"
+          src="/images/programming.jpg"
           title="| Programming |"
           onClick={() => navigation.projectList(ProjectsType.prog)}
           tw={isMobile ? 'w-70 h-70' : 'w-50 h-50'}
         />
         <ImageWithText
-          src="/images/ph.jpg"
+          src="/images/gd.jpg"
           title="| Ghraphic Design |"
           onClick={() => navigation.projectList(ProjectsType.gd)}
           tw={isMobile ? 'w-70 h-70' : 'w-50 h-50'}
         />
         <ImageWithText
-          src="/images/ph.jpg"
+          src="/images/photo.jpg"
           title="| Photography |"
           onClick={() => navigation.projectList(ProjectsType.photo)}
           tw={isMobile ? 'w-70 h-70' : 'w-50 h-50'}

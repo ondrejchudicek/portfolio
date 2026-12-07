@@ -24,7 +24,7 @@ function Card({
       onClick={onClick}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className={`relative w-full aspect-square p-4 gap-y-5 ${tw}`}
+      className={`relative w-full aspect-square p-4 gap-y-5 cursor-pointer ${tw}`}
     >
       <div
         className={`absolute inset-0 bg-cover bg-center ${isHovered ? 'brightness-30' : ''}`}

@@ -54,7 +54,6 @@
 }
 
 #root {
-  width: 1126px;
   max-width: 100%;
   margin: 0 auto;
   text-align: center;
@@ -73,7 +72,7 @@ body {
 
 h1,
 h2 {
-  font-family: var(--heading);
+  font-family: var(--mono);
   font-weight: 500;
   color: var(--text-h);
 }
@@ -98,6 +97,14 @@ h2 {
 }
 p {
   margin: 0;
+}
+
+ul{
+  list-style: square outside;
+}
+
+li{
+  margin-left: 1rem;
 }
 
 .typing-demo {

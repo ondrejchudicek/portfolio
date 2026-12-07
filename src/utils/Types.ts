@@ -29,6 +29,7 @@ export interface Project {
   images: Image[];
   type: string | string[];
   links: Link[];
+  bgColor: string;
 }
 
 export interface AppState {
@@ -36,6 +37,7 @@ export interface AppState {
   projectsType: string;
   projectID: number | null;
   projectIndex: number | null;
+  bgColor: string;
 }
 
 export interface Navigation {

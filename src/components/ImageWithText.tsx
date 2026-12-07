@@ -14,7 +14,7 @@ export default function ImageWithText({
   return (
     <div
       onClick={onClick}
-      className={`flex overflow-hidden justify-center items-center ${tw}`}
+      className={`flex overflow-hidden justify-center items-center cursor-pointer ${tw}`}
     >
       <img
         src={src}

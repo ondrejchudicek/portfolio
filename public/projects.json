@@ -7,30 +7,40 @@
             "An interactive platform for presenting and sharing 3D scans of folk costumes, serving as a database for preserving cultural heritage. The project included the design and implementation of the application including the UI design, images and photogrammetry scans.", "The app was originally implemented using vanilla JS, CSS, Express.js and Three.js. I later rebuilt it using React, TS, Tailwind, R3F, Nest.js and PostgreSQL to improve scalability and maintainability. The application was tested on 5 people using an interview, which lead to improvements in intuitive navigation.", "The primary function is displaying costumes. Users can select a model, examine it freely, and toggle the visibility of individual components. The platform also includes interface for uploading new models and a concise tutorial covering the scanning and processing workflow.", "A key part of the project was optimizing the scanning process for common equipment. I conducted a study comparing various techniques and their variables to determine how to achieve the highest-quality scans possible. The scans were reconstructed in RealityScan and the final models were further processed in a 3D software to correct alignment and lighting." 
         ],
         "images": [{"src": "/images/folkCostumeDB_0.jpg", "title": ""},{"src": "/images/folkCostumeDB_1.jpg", "title": ""}, {"src": "/images/folkCostumeDB_2.jpg", "title": ""}, {"src": "/images/folkCostumeDB_3.jpg", "title": "Mobile phone layout"}, {"src": "/images/folkCostumeDB_4.jpg", "title": "Scanning guide"}],
-        "type": "prog",
+        "type": ["prog", "gd"],
         "links": [{"url": "https://github.com/ondrejchudicek/folkCostumesDB", "title": "GitHub"}, {"url":"https://ondrejchudicek.github.io/costumePresentationAppDemo", "title": "Live Demo" }]
     },{
         "id": 1,
         "title": "Fashion MNIST Image Classifyer",
         "shortDescription": "",
         "descriptions": [
-            "A small neural network for image classification without the use of advanced libraries or frameworks in C#. It achieved 89.9% accuracy using a 2-layer perceptron with 118k weights."
+            "A small neural network for image classification form scratch without the use of advanced libraries or frameworks in C#. It achieved 89.9% accuracy using a 2-layer perceptron with 118k weights.", "The dataset contains 60000 training images of clothes. Each image is 28*28 pixels and there are 10 possible classes.", "We used 2-layer perceptron with 118k weights, LeakyRELU and Softmax activation functions. Training is done using Stochastic Gradient Descent with 20 epochs on an augmented dataset (120k samples) using pixel shift.", "For optimizations we used Momentum, Adaptive Learning Rate (exponential scheduling) and Weight Decay. Dropout and RMSProp are also implemented but were not used in the end."
         ],
-        "images": [{"src": "/images/folkCostumeDB_0.jpg", "title": ""},{"src": "/images/folkCostumeDB_1.jpg", "title": ""}, {"src": "/images/folkCostumeDB_2.jpg", "title": ""}, {"src": "/images/folkCostumeDB_3.jpg", "title": "Mobile phone layout"}, {"src": "/images/folkCostumeDB_4.jpg", "title": ""}],
-        "type": ["prog", "gd"],
-        "links": [{"url": "https://github.com/ondrejchudicek/NeuralNetworkPublic", "title": "GitHub"}] 
+        "images": [{"src": "/images/NN_0.jpg", "title": ""},{"src": "/images/NN_1.png", "title": ""}, {"src": "/images/NN_2.png", "title": ""}],
+        "type": ["prog"],
+        "links": [{"url": "https://github.com/ondrejchudicek/NeuralNetworkPublic", "title": "GitHub"}, {"url": "https://github.com/zalandoresearch/fashion-mnist", "title": "Dataset"}] 
     },{
-        "id": 10,
-        "title": "Example project 10",
-        "shortDescription": "Short description to showcase the possibilities of this webpage",
+        "id": 2,
+        "title": "Audio Engineer website",
+        "shortDescription": "",
         "descriptions": [
-            "Part of description to showcase the possibilities of this webpage4",
-            "Part of description to showcase the possibilities of this webpage5",
-            "Part of description to showcase the possibilities of this webpage6",
-            "Part of description to showcase the possibilities of this webpage7"
+            "A compact static website for presenting the services of an audio engineer.", "Built with TypeScript, React and Tailwind and deployed using AWS and S3. It also uses p5.js through react-p5-wrapper for animating the logo and basic SEO.", "I designed the logo to represent a microphone and the letter J."
         ],
-        "images": [{"src": "/images/folkCostumeDB_0.jpg", "title": ""},{"src": "/images/folkCostumeDB_1.jpg", "title": ""}, {"src": "/images/folkCostumeDB_2.jpg", "title": ""}, {"src": "/images/folkCostumeDB_3.jpg", "title": ""}, {"src": "/images/folkCostumeDB_4.jpg", "title": ""}],
-        "type": ["prog", "gd", "photo"],
-        "links": []
+        "images": [{"src": "/images/audio_0.jpg", "title": ""},{"src": "/images/audio_1.jpg", "title": ""}, {"src": "/images/audio_2.jpg", "title": "Mobile layout"}, {"src": "/images/audio_3.jpg", "title": "Mobile layout"}],
+        "type": ["prog", "gd"],
+        "links": [{"url": "https://staging.d2bzphrozev61d.amplifyapp.com/", "title": "Website"}, {"url": "https://github.com/ondrejchudicek/jakub_audio", "title": "GitHub"}],
+        "bgColor": "1f0011"
+    },{
+        "id": 3,
+        "title": "Soluna",
+        "shortDescription": "",
+        "descriptions": [
+            "Visualization of Sun and Moon orbits today and in the future, anywhere on Earth.", "The top left screen displays the current state on the specified coordinates, and each subsequent screen x days or months in the future, based on the mode. The third mode shows current state at random coordinates. There are also timelapse modes that when toggled start on the current state and fast forward to the future.", "Written in 2024 in p5.js web editor."
+        ],
+        "images": [{"src": "/images/soluna_0.jpg", "title": ""},{"src": "/images/soluna_1.jpg", "title": "Daily mode"}, {"src": "/images/soluna_2.jpg", "title": "Random geolocations"}],
+        "type": ["prog", "gd"],
+        "links": [{"url": "https://staging.d2bzphrozev61d.amplifyapp.com/", "title": "Website"}, {"url": "https://github.com/ondrejchudicek/soluna", "title": "GitHub"}],
+        "bgColor": "020008"
     }
+
 ]

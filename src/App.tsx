@@ -12,6 +12,7 @@ import {
   type Project,
 } from './utils/Types';
 import { IsMobileContext, NavigationContext } from './utils/Contexts';
+import isHex from './utils/isHex';
 
 const projects: Project[] = await (await fetch('/projects.json')).json();
 
@@ -21,11 +22,36 @@ function App() {
     projectsType: ProjectsType.prog,
     projectID: null,
     projectIndex: null,
+    bgColor: '002e0f',
   });
+
+  const [newBGColor, setNewBGColor] = useState(appState.bgColor);
+  const [oldBGColor, setOldBGColor] = useState(appState.bgColor);
+
+  /*useEffect(() => {
+    const interval = setInterval(() => {
+      setAnimatedBGColor((prev) => {
+        if (prev >= text.length) {
+          clearInterval(interval);
+          return text.length;
+        }
+
+        return prev + 3;
+      });
+    }, 20);
+
+    return () => clearInterval(interval);
+  }, []);*/
 
   const [isMobile, setIsMobile] = useState<boolean>(
     window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 1080,
   );
+
+  function isColorSafe(color: string) {
+    console.log(color);
+    console.log(color.length);
+    return (color.length === 6 || color.length === 8) && isHex(color);
+  }
 
   window.addEventListener('resize', () => {
     if (
@@ -87,6 +113,7 @@ function App() {
       ...prev,
       content: Content.projectList,
       projectsType: projectsType,
+      bgColor: '002e0f',
     }));
     resetScroll();
   }
@@ -100,7 +127,9 @@ function App() {
         content: Content.projectDetails,
         projectID: projectID,
         projectIndex: index,
+        bgColor: projects[index].bgColor || '',
       }));
+      console.log(appState.bgColor);
       resetScroll();
     } else {
       setAppState((prev) => ({
@@ -114,6 +143,7 @@ function App() {
     setAppState((prev) => ({
       ...prev,
       content: Content.mainMenu,
+      bgColor: '002e0f',
     }));
     resetScroll();
   }
@@ -122,6 +152,7 @@ function App() {
     setAppState((prev) => ({
       ...prev,
       content: Content.aboutMe,
+      bgColor: '002e0f',
     }));
     resetScroll();
   }
@@ -135,6 +166,7 @@ function App() {
         content: Content.projectDetails,
         projectID: projects[nextProjectIndex].id,
         projectIndex: nextProjectIndex,
+        bgColor: projects[nextProjectIndex].bgColor || '',
       }));
       resetScroll();
     }
@@ -149,6 +181,7 @@ function App() {
         content: Content.projectDetails,
         projectID: projects[prevProjectIndex].id,
         projectIndex: prevProjectIndex,
+        bgColor: projects[prevProjectIndex].bgColor || '',
       }));
       resetScroll();
     }
@@ -164,6 +197,7 @@ function App() {
       return {
         ...prev,
         content: content,
+        bgColor: '002f0e',
       };
     });
     resetScroll();
@@ -196,12 +230,21 @@ function App() {
     }
   }
 
+  const safeBGColor = isColorSafe(appState.bgColor)
+    ? appState.bgColor
+    : '002e0f';
+
   return (
-    <NavigationContext.Provider value={navigation}>
-      <IsMobileContext.Provider value={isMobile}>
-        {displayContent()}
-      </IsMobileContext.Provider>
-    </NavigationContext.Provider>
+    <div
+      className={'h-full w-full flex flex-col items-center'}
+      style={{ backgroundColor: `#${safeBGColor}` }}
+    >
+      <NavigationContext.Provider value={navigation}>
+        <IsMobileContext.Provider value={isMobile}>
+          {displayContent()}
+        </IsMobileContext.Provider>
+      </NavigationContext.Provider>
+    </div>
   );
 }
 
