@@ -5,8 +5,6 @@ import Title from './Title';
 
 const BASE = import.meta.env.BASE_URL;
 
-//TODO render other images + decriptions
-//TODO add prev next
 export default function ProjectDetails({ project }: { project: Project }) {
   const navigation = useNavigationContext();
 
