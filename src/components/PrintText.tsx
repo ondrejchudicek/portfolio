@@ -17,7 +17,7 @@ export default function PrintText({ text, tw }: { text: string; tw?: string }) {
     }, 20);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [text]);
 
   useEffect(() => {
     const interval = setInterval(() => {

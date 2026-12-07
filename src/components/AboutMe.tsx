@@ -1,4 +1,3 @@
-import { __unstable__loadDesignSystem } from 'tailwindcss';
 import Title from './Title';
 import GoUp from './GoUp';
 import { useNavigationContext } from '../utils/Contexts';

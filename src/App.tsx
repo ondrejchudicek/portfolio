@@ -25,9 +25,6 @@ function App() {
     bgColor: '002e0f',
   });
 
-  const [newBGColor, setNewBGColor] = useState(appState.bgColor);
-  const [oldBGColor, setOldBGColor] = useState(appState.bgColor);
-
   /*useEffect(() => {
     const interval = setInterval(() => {
       setAnimatedBGColor((prev) => {
@@ -48,8 +45,6 @@ function App() {
   );
 
   function isColorSafe(color: string) {
-    console.log(color);
-    console.log(color.length);
     return (color.length === 6 || color.length === 8) && isHex(color);
   }
 
@@ -112,7 +107,7 @@ function App() {
     setAppState((prev) => ({
       ...prev,
       content: Content.projectList,
-      projectsType: projectsType,
+      projectsType,
       bgColor: '002e0f',
     }));
     resetScroll();
@@ -125,11 +120,10 @@ function App() {
       setAppState((prev) => ({
         ...prev,
         content: Content.projectDetails,
-        projectID: projectID,
+        projectID,
         projectIndex: index,
         bgColor: projects[index].bgColor || '',
       }));
-      console.log(appState.bgColor);
       resetScroll();
     } else {
       setAppState((prev) => ({
@@ -196,7 +190,7 @@ function App() {
 
       return {
         ...prev,
-        content: content,
+        content,
         bgColor: '002f0e',
       };
     });

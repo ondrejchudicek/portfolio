@@ -19,13 +19,11 @@ export default function ProjectDetails({ project }: { project: Project }) {
   function renderLinks(links: Link[]) {
     return (
       <div className="w-full h-fit flex flex-row flex-wrap justify-center gap-x-10 pb-5">
-        {links.map((link) => {
-          return (
-            <div className="h-fit w-fit" key={link.title}>
-              <a href={link.url}>| {link.title} |</a>
-            </div>
-          );
-        })}
+        {links.map((link) => (
+          <div className="h-fit w-fit" key={link.title}>
+            <a href={link.url}>| {link.title} |</a>
+          </div>
+        ))}
       </div>
     );
   }

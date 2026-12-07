@@ -8,13 +8,11 @@ function Card({
   image,
   onClick,
   title,
-  desc,
   tw,
 }: {
   image: string;
   onClick: () => void;
   title: string;
-  desc: string;
   tw?: string;
 }) {
   const [isHovered, setIsHovered] = useState(false);
@@ -53,7 +51,6 @@ function Grid({ projects, type }: { projects: Project[]; type: string }) {
               image={project.images[0].src}
               onClick={() => navigation.project(project.id)}
               title={project.title}
-              desc={project.shortDescription}
               key={project.id}
               tw={isMobile ? 'max-w-[50dvh]' : ''}
             />
@@ -70,7 +67,7 @@ export default function ProjectList({
   projects: Project[];
   type: string;
 }) {
-  const title = () => {
+  function title() {
     switch (type) {
       case ProjectsType.prog:
         return 'Programming projects';
@@ -78,8 +75,10 @@ export default function ProjectList({
         return 'Graphic design';
       case ProjectsType.photo:
         return 'Photography';
+      default:
+        return '';
     }
-  };
+  }
   return (
     <div className="w-full max-w-200 h-fit flex flex-col p-(--padding)">
       <Title>{title()}</Title>

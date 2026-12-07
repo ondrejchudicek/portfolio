@@ -24,7 +24,12 @@ export default defineConfig(
     rules: {
       'jsdoc/require-jsdoc': 'off',
       'no-use-before-define': 'off',
+      '@typescript-eslint/no-unused-vars': [
+                'error',
+                {
+                    caughtErrors: 'none'
+                }
+            ]
     },
   },
 );
-
