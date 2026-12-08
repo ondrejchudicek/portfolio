@@ -83,9 +83,10 @@ export default function ProjectList({
   }
   return (
     <div className="w-full max-w-200 h-fit flex flex-col p-(--padding)">
-      <Title>{title()}</Title>
+      <div className="flex w-full">
+        <Title hasBack={true}>{title()}</Title>
+      </div>
       <Grid projects={projects} type={type} />
-      <GoUp />
     </div>
   );
 }

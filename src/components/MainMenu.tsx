@@ -15,7 +15,7 @@ export default function MainMenu() {
   // TODO add terminal like loading to images
   return (
     <div className="w-full max-w-200 h-fit flex flex-col p-(--padding)">
-      <Title>Ondřej Chudíček Portfolio</Title>
+      <Title hasBack={false}>Ondřej Chudíček Portfolio</Title>
       <div
         className={
           isMobile ? 'flex flex-col items-center gap-y-10' : 'grid grid-cols-2'

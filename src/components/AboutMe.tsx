@@ -1,13 +1,13 @@
 import Title from './Title';
-import GoUp from './GoUp';
 import { useNavigationContext } from '../utils/Contexts';
+import CopyText from './CopyText';
 
 export default function AboutMe() {
   const navigation = useNavigationContext();
 
   return (
     <div className="w-full max-w-200 h-fit flex flex-col p-(--padding)">
-      <Title>Mgr. Ondřej Chudíček</Title>
+      <Title hasBack={true}>Mgr. Ondřej Chudíček</Title>
       <div className="text-left">
         <h2>Education</h2>
         <p>
@@ -34,8 +34,7 @@ export default function AboutMe() {
         <p>Programming</p>
         <ul>
           <li>
-            JavaScript, TypeScript, HTML, CSS, React, Tailwind, p5.js, three.js,
-            nest.js, REST
+            JavaScript, TypeScript, HTML, CSS, React, Tailwind, p5.js, three.js
           </li>
           <li>
             Basic knowledge: Git, REST, Vitest, NestJS, Node.js, PostgreSQL, SEO
@@ -63,7 +62,12 @@ export default function AboutMe() {
           <li>Reaper</li>
         </ul>
       </div>
-      <GoUp />
+
+      <div className="text-left flex flex-col gap-y-3 pt-10">
+        <h2>Contact</h2>
+        <CopyText text="ondrej.chudicek@seznam.cz" />
+        <CopyText text="+420605541942" />
+      </div>
     </div>
   );
 }

@@ -51,7 +51,7 @@ export default function ProjectDetails({ project }: { project: Project }) {
 
   return (
     <div className="w-full max-w-200 h-fit flex flex-col p-(--padding)">
-      <Title>{project.title}</Title>
+      <Title hasBack={true}>{project.title}</Title>
       <div className="w-full h-fit pb-15 overflow-hidden flex justify-center">
         <img
           src={`${BASE}${project.images[0].src}`}
@@ -76,7 +76,6 @@ export default function ProjectDetails({ project }: { project: Project }) {
           | Next |
         </button>
       </div>
-      <GoUp />
     </div>
   );
 }

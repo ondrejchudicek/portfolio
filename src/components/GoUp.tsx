@@ -3,10 +3,10 @@ import { useNavigationContext } from '../utils/Contexts';
 export default function GoUp() {
   return (
     <button
-      className="w-20 h-10 absolute top-(--padding) right-(--padding) cursor-pointer"
+      className="h-fit w-fit cursor-pointer ml-auto overflow-visible"
       onClick={useNavigationContext().up}
     >
-      | Back |
+      |&nbsp;Back&nbsp;|
     </button>
   );
 }
