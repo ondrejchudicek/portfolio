@@ -1,0 +1,46 @@
+[
+    {
+        "id": 0,
+        "title": "Databáze krojů",
+        "shortDescription": "",
+        "descriptions": [
+            "Interaktivní platforma pro prezentaci a sdílení 3D skenů lidových krojů, která slouží jako databáze pro uchování kulturního dědictví. Projekt zahrnoval návrh a realizaci aplikace, včetně designu uživatelského rozhraní, obrazových podkladů a fotogrammetrických skenů.", "Aplikace byla původně vytvořena s využitím čistého JavaScriptu, CSS, Express.js a Three.js. Později jsem ji přepracoval pomocí technologií React, TS, Tailwind, R3F, Nest.js a PostgreSQL, abych zlepšil její škálovatelnost a udržovatelnost. Aplikace byla testována na 5 uživatelích formou rozhovoru, což vedlo k vylepšení intuitivnosti navigace.", "Hlavní funkcí je zobrazování kostýmů. Uživatelé si mohou vybrat model, libovolně si jej prohlédnout a zapínat či vypínat viditelnost jednotlivých částí. Platforma rovněž obsahuje rozhraní pro nahrávání nových modelů a stručný návod, který popisuje postup skenování a zpracování.", "Klíčovou součástí projektu byla optimalizace procesu skenování s využitím běžně dostupného vybavení. Provedl jsem studii, v níž jsem porovnal různé techniky a jejich parametry, abych zjistil, jak dosáhnout skenů v co nejvyšší možné kvalitě. Skeny byly rekonstruovány v aplikaci RealityScan a výsledné modely následně zpracovány v 3D softwaru, kde došlo k úpravě zarovnání a osvětlení." 
+        ],
+        "images": [{"src": "/images/folkCostumeDB_0.jpg", "title": ""},{"src": "/images/folkCostumeDB_1.jpg", "title": ""}, {"src": "/images/folkCostumeDB_2.jpg", "title": ""}, {"src": "/images/folkCostumeDB_3.jpg", "title": "Uživatelské prostředí na mobilním telefonu"}, {"src": "/images/folkCostumeDB_4.jpg", "title": "Návod k procesu skenování"}],
+        "type": ["prog", "gd"],
+        "links": [{"url": "https://github.com/ondrejchudicek/folkCostumesDB", "title": "GitHub"}, {"url":"https://ondrejchudicek.github.io/costumePresentationAppDemo/", "title": "Funkční ukázka" }]
+    },{
+        "id": 1,
+        "title": "Klasifikátor obrázků Fashion MNIST databáze",
+        "shortDescription": "",
+        "descriptions": [
+            "Malá neuronová síť pro klasifikaci obrázků, vytvořená v jazyce C# od základu a bez použití pokročilých knihoven či frameworků. S využitím dvouvrstvého perceptronu se 118 tisíci váhami dosáhla přesnosti 89,9 %.", "Datová sada obsahuje 60 000 tréninkových obrázků oblečení. Každý obrázek má rozměry 28 × 28 pixelů a existuje 10 možných tříd.", "Použili jsme dvouvrstvý perceptron se 118 tisíci váhami a aktivačními funkcemi Leaky ReLU a Softmax. Trénování probíhalo pomocí stochastického gradientního sestupu v průběhu 20 epoch na rozšířené datové sadě (120 tisíc vzorků), vytvořené pomocí posunu pixelů.", "Pro optimalizace jsme využili metodu Momentum, adaptivní rychlost učení (s exponenciálním plánováním) a úbytek vah (weight decay). Implementovány byly také techniky Dropout a RMSProp, avšak nakonec nebyly použity."
+        ],
+        "images": [{"src": "/images/NN_0.jpg", "title": ""},{"src": "/images/NN_1.png", "title": ""}, {"src": "/images/NN_2.png", "title": ""}],
+        "type": ["prog"],
+        "links": [{"url": "https://github.com/ondrejchudicek/NeuralNetworkPublic", "title": "GitHub"}, {"url": "https://github.com/zalandoresearch/fashion-mnist", "title": "Dataset"}] 
+    },{
+        "id": 2,
+        "title": "Propagační stránka zvukaře",
+        "shortDescription": "",
+        "descriptions": [
+            "Kompaktní statický web určený k prezentaci služeb zvukového inženýra. Vytvořen pomocí technologií TypeScript, React a Tailwind; nasazen prostřednictvím AWS a S3. K animaci loga využívá knihovnu p5.js (prostřednictvím react-p5-wrapper) a zahrnuje základní SEO optimalizaci.", "Logo jsem navrhl tak, aby představovalo mikrofon a písmeno J."
+        ],
+        "images": [{"src": "/images/audio_0.jpg", "title": ""},{"src": "/images/audio_1.jpg", "title": ""}, {"src": "/images/audio_2.jpg", "title": "Stánka na mobilním zařízení"}, {"src": "/images/audio_3.jpg", "title": "Stánka na mobilním zařízení"}],
+        "type": ["prog", "gd"],
+        "links": [{"url": "https://staging.d2bzphrozev61d.amplifyapp.com/", "title": "Webová stránka"}, {"url": "https://github.com/ondrejchudicek/jakub_audio", "title": "GitHub"}],
+        "bgColor": "1f0011"
+    },{
+        "id": 3,
+        "title": "Soluna",
+        "shortDescription": "",
+        "descriptions": [
+            "Vizualizace drah Slunce a Měsíce dnes i v budoucnu, kdekoli na Zemi.", "Obrazovka vlevo nahoře zobrazuje aktuální stav na zadaných souřadnicích, zatímco každá další obrazovka ukazuje stav o určitý počet dní či měsíců v budoucnosti – v závislosti na zvoleném režimu. Třetí režim zobrazuje aktuální stav na náhodně vybraných souřadnicích. K dispozici jsou také režimy časosběru; po jejich aktivaci se zobrazení spustí od aktuálního stavu a rychle se posune do budoucnosti.", "Vytvořeno v roce 2024 ve webovém editoru p5.js."
+        ],
+        "images": [{"src": "/images/soluna_0.jpg", "title": ""},{"src": "/images/soluna_1.jpg", "title": "Režim dnů"}, {"src": "/images/soluna_2.jpg", "title": "Náhodné geolokace"}],
+        "type": ["prog", "gd"],
+        "links": [{"url": "https://ondrejchudicek.github.io/soluna/", "title": "Ukázka"}, {"url": "https://github.com/ondrejchudicek/soluna", "title": "GitHub"}],
+        "bgColor": "020008"
+    }
+
+]

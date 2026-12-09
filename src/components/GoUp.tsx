@@ -1,12 +1,13 @@
-import { useNavigationContext } from '../utils/Contexts';
+import { useLocaleTextsContext, useNavigationContext } from '../utils/Contexts';
 
 export default function GoUp() {
+  const localeTexts = useLocaleTextsContext();
   return (
     <button
-      className="h-fit w-fit cursor-pointer ml-auto overflow-visible"
+      className="h-fit w-fit cursor-pointer overflow-visible"
       onClick={useNavigationContext().up}
     >
-      |&nbsp;Back&nbsp;|
+      |&nbsp;{localeTexts[0]}&nbsp;|
     </button>
   );
 }

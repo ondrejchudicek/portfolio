@@ -11,7 +11,7 @@
         "links": [{"url": "https://github.com/ondrejchudicek/folkCostumesDB", "title": "GitHub"}, {"url":"https://ondrejchudicek.github.io/costumePresentationAppDemo/", "title": "Live Demo" }]
     },{
         "id": 1,
-        "title": "Fashion MNIST Image Classifyer",
+        "title": "Fashion MNIST Image Classifier",
         "shortDescription": "",
         "descriptions": [
             "A small neural network for image classification form scratch without the use of advanced libraries or frameworks in C#. It achieved 89.9% accuracy using a 2-layer perceptron with 118k weights.", "The dataset contains 60000 training images of clothes. Each image is 28*28 pixels and there are 10 possible classes.", "We used 2-layer perceptron with 118k weights, LeakyRELU and Softmax activation functions. Training is done using Stochastic Gradient Descent with 20 epochs on an augmented dataset (120k samples) using pixel shift.", "For optimizations we used Momentum, Adaptive Learning Rate (exponential scheduling) and Weight Decay. Dropout and RMSProp are also implemented but were not used in the end."

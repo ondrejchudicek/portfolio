@@ -28,3 +28,36 @@ export function useIsMobileContext() {
 
   return context;
 }
+
+interface LocaleContextType {
+  locale: string;
+  toggleLocale: () => void;
+}
+
+export const LocaleContext = createContext<LocaleContextType | null>(null);
+
+export function useLocaleContext() {
+  const context = useContext(LocaleContext);
+
+  if (context === null) {
+    throw new Error(
+      'useLocaleContext must be used in useLocaleContext.Provider',
+    );
+  }
+
+  return context;
+}
+
+export const LocaleTextsContext = createContext<string[] | null>(null);
+
+export function useLocaleTextsContext() {
+  const context = useContext(LocaleTextsContext);
+
+  if (context === null) {
+    throw new Error(
+      'useLocaleTextsContext must be used in useLocaleTextsContext.Provider',
+    );
+  }
+
+  return context;
+}

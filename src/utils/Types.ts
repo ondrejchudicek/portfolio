@@ -49,3 +49,8 @@ export interface Navigation {
   next: () => void;
   prev: () => void;
 }
+
+export const Locales = {
+  cs: 'cs',
+  en: 'en',
+};

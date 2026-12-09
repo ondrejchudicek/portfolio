@@ -1,6 +1,10 @@
 import { useState } from 'react';
 import Title from './Title';
-import { useIsMobileContext, useNavigationContext } from '../utils/Contexts';
+import {
+  useIsMobileContext,
+  useLocaleTextsContext,
+  useNavigationContext,
+} from '../utils/Contexts';
 import { ProjectsType, type Project } from '../utils/Types';
 
 const BASE = import.meta.env.BASE_URL;
@@ -28,7 +32,7 @@ function Card({
       <div
         className={`absolute inset-0 bg-cover bg-center ${isHovered ? 'brightness-30' : ''}`}
         style={{ backgroundImage: `url(${BASE}${image})` }}
-      />
+      />{' '}
       <div className="relative w-full h-full z-10 flex flex-col justify-center text-2xl text-center overflow-hidden">
         {isHovered && title}
       </div>
@@ -68,14 +72,16 @@ export default function ProjectList({
   projects: Project[];
   type: string;
 }) {
+  const localeTexts = useLocaleTextsContext();
+
   function title() {
     switch (type) {
       case ProjectsType.prog:
-        return 'Programming projects';
+        return localeTexts[28];
       case ProjectsType.gd:
-        return 'Graphic design';
+        return localeTexts[29];
       case ProjectsType.photo:
-        return 'Photography';
+        return localeTexts[30];
       default:
         return '';
     }

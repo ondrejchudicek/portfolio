@@ -6,30 +6,111 @@ import ProjectDetails from './components/ProjectDetails';
 import AboutMe from './components/AboutMe';
 import {
   Content,
+  Locales,
   ProjectsType,
   type AppState,
   type Navigation,
   type Project,
 } from './utils/Types';
-import { IsMobileContext, NavigationContext } from './utils/Contexts';
+import {
+  IsMobileContext,
+  NavigationContext,
+  LocaleContext,
+  LocaleTextsContext,
+} from './utils/Contexts';
 import isHex from './utils/isHex';
 import interpolate from './utils/colorInterpolate';
 
 const BASE = import.meta.env.BASE_URL;
-
+const defaultBGColor = '002e0f';
 const projects: Project[] = await (await fetch(`${BASE}projects.json`)).json();
+const projectsCS: Project[] = await (
+  await fetch(`${BASE}projectsCS.json`)
+).json();
+const textsCS = [
+  'Zpět',
+  'Přecdchozí',
+  'Následující',
+  'Jsem programátor, grafický designer a fotograf a kombinuji své dovednosti ve vývoji webových stránek. Primárně se zaměřuji na kompletní front-end – design, implementaci, grafický a fotografický obsah a uživatelské testování. Rád Vám představím některé z mých projektů.',
+  'Resumé',
+  'Programování',
+  'Grafický design',
+  'Forografie',
+  'Vzdělání',
+  '2019-2026, Masarykova Univerzita, Fakulta Informatiky, obor Grafický design',
+  'Magisterská práce: Interactive Web Platform for Presenting 3D Models of Folk Costumes',
+  'Ukázka',
+  'Práce na is.muni',
+  'Dovednosti',
+  'Programování',
+  'JavaScript, TypeScript, HTML, CSS, React, Tailwind, p5.js, three.js',
+  'Základní znalosti: Git, REST, Vitest, NestJS, Node.js, PostgreSQL, SEO',
+  'C#, C++, Java, Python',
+  'Grafický design',
+  'Adobe: Illustrator, Photoshop, InDesign, Lightroom, Premiere, AfterEffects',
+  'Blender',
+  'Figma, Canva',
+  'Fotografie',
+  'Uživatelský výzkum a testování',
+  'Další dovednosti',
+  'Fotogrametrie, RealityScan',
+  'Reaper',
+  'Kontakt',
+  'Programování',
+  'Grafický design',
+  'Fotografie',
+];
+const textsEN = [
+  'Back',
+  'Previous',
+  'Next',
+  'I am a programmer, graphic designer and photographer and I combine my experience to build websites. I mainly focus on the complete front-end process – design, implementation, graphical and photography content and user testing. Im happy to show some of my projects.',
+  'About Me',
+  'Programming',
+  'Graphic Design',
+  'Photography',
+  'Education',
+  '2019-2026, Masaryk University, Faculty of Informatics, Graphic Design specialization',
+  "Master's thesis: Interactive Web Platform for Presenting 3D Models of Folk Costumes",
+  'Work Showcase',
+  'Thesis on is.muni',
+  'Skills',
+  'Programming',
+  'JavaScript, TypeScript, HTML, CSS, React, Tailwind, p5.js, three.js',
+  'Basic knowledge: Git, REST, Vitest, NestJS, Node.js, PostgreSQL, SEO',
+  'C#, C++, Java, Python',
+  'Graphic Design',
+  'Adobe: Illustrator, Photoshop, InDesign, Lightroom, Premiere, AfterEffects',
+  'Blender',
+  'Figma, Canva',
+  'Photography',
+  'User research and testing',
+  'Other random skills',
+  'Photogrammetry, RealityScan',
+  'Reaper',
+  'Contact',
+  'Programming',
+  'Graphic design',
+  'Photography',
+];
 
 function App() {
+  const [isMobile, setIsMobile] = useState<boolean>(
+    window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 1080,
+  );
+  const [locale, setLocale] = useState(Locales.en);
+  const [localeTexts, setLocaleTexts] = useState(textsEN);
   const [appState, setAppState] = useState<AppState>({
     content: Content.mainMenu,
     projectsType: ProjectsType.prog,
     projectID: null,
     projectIndex: null,
-    bgColor: '002e0f',
+    bgColor: defaultBGColor,
   });
 
-  const [lastBGColor, setLastBGColor] = useState('002e0f');
-  const [interpolatedBGColor, setInterpolatedBGColor] = useState('002e0f');
+  const [lastBGColor, setLastBGColor] = useState(defaultBGColor);
+  const [interpolatedBGColor, setInterpolatedBGColor] =
+    useState(defaultBGColor);
 
   useEffect(() => {
     if (lastBGColor === appState.bgColor) return () => {};
@@ -50,24 +131,15 @@ function App() {
     return () => clearInterval(interval);
   }, [appState.bgColor, lastBGColor]);
 
-  /*useEffect(() => {
-    const interval = setInterval(() => {
-      setAnimatedBGColor((prev) => {
-        if (prev >= text.length) {
-          clearInterval(interval);
-          return text.length;
-        }
-
-        return prev + 3;
-      });
-    }, 20);
-
-    return () => clearInterval(interval);
-  }, []);*/
-
-  const [isMobile, setIsMobile] = useState<boolean>(
-    window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 1080,
-  );
+  function toggleLocale() {
+    if (locale === Locales.en) {
+      setLocaleTexts(textsCS);
+      setLocale(Locales.cs);
+    } else {
+      setLocaleTexts(textsEN);
+      setLocale(Locales.en);
+    }
+  }
 
   function isColorSafe(color: string) {
     return (color.length === 6 || color.length === 8) && isHex(color);
@@ -133,7 +205,7 @@ function App() {
       ...prev,
       content: Content.projectList,
       projectsType,
-      bgColor: '002e0f',
+      bgColor: defaultBGColor,
     }));
     resetScroll();
   }
@@ -147,7 +219,7 @@ function App() {
         content: Content.projectDetails,
         projectID,
         projectIndex: index,
-        bgColor: projects[index].bgColor || '002e0f',
+        bgColor: projects[index].bgColor || defaultBGColor,
       }));
       resetScroll();
     } else {
@@ -162,7 +234,7 @@ function App() {
     setAppState((prev) => ({
       ...prev,
       content: Content.mainMenu,
-      bgColor: '002e0f',
+      bgColor: defaultBGColor,
     }));
     resetScroll();
   }
@@ -171,7 +243,7 @@ function App() {
     setAppState((prev) => ({
       ...prev,
       content: Content.aboutMe,
-      bgColor: '002e0f',
+      bgColor: defaultBGColor,
     }));
     resetScroll();
   }
@@ -185,7 +257,7 @@ function App() {
         content: Content.projectDetails,
         projectID: projects[nextProjectIndex].id,
         projectIndex: nextProjectIndex,
-        bgColor: projects[nextProjectIndex].bgColor || '002e0f',
+        bgColor: projects[nextProjectIndex].bgColor || defaultBGColor,
       }));
       resetScroll();
     }
@@ -200,7 +272,7 @@ function App() {
         content: Content.projectDetails,
         projectID: projects[prevProjectIndex].id,
         projectIndex: prevProjectIndex,
-        bgColor: projects[prevProjectIndex].bgColor || '002e0f',
+        bgColor: projects[prevProjectIndex].bgColor || defaultBGColor,
       }));
       resetScroll();
     }
@@ -237,11 +309,29 @@ function App() {
       case Content.mainMenu:
         return <MainMenu />;
       case Content.projectList:
-        return <ProjectList projects={projects} type={appState.projectsType} />;
+        return (
+          <ProjectList
+            projects={locale === Locales.en ? projects : projectsCS}
+            type={appState.projectsType}
+          />
+        );
       case Content.projectDetails:
         if (appState.projectIndex !== null)
-          return <ProjectDetails project={projects[appState.projectIndex]} />;
-        return <ProjectList projects={projects} type={appState.projectsType} />;
+          return (
+            <ProjectDetails
+              project={
+                locale === Locales.en
+                  ? projects[appState.projectIndex]
+                  : projectsCS[appState.projectIndex]
+              }
+            />
+          );
+        return (
+          <ProjectList
+            projects={locale === Locales.en ? projects : projectsCS}
+            type={appState.projectsType}
+          />
+        );
       case Content.aboutMe:
         return <AboutMe />;
       default:
@@ -251,7 +341,7 @@ function App() {
 
   const safeBGColor = isColorSafe(interpolatedBGColor)
     ? interpolatedBGColor
-    : '002e0f';
+    : defaultBGColor;
 
   return (
     <div
@@ -260,7 +350,11 @@ function App() {
     >
       <NavigationContext.Provider value={navigation}>
         <IsMobileContext.Provider value={isMobile}>
-          {displayContent()}
+          <LocaleContext value={{ locale, toggleLocale }}>
+            <LocaleTextsContext.Provider value={localeTexts}>
+              {displayContent()}
+            </LocaleTextsContext.Provider>
+          </LocaleContext>
         </IsMobileContext.Provider>
       </NavigationContext.Provider>
     </div>

@@ -1,11 +1,12 @@
-import { useNavigationContext } from '../utils/Contexts';
-import type { Project, Image, Link } from '../utils/Types';
+import { useLocaleTextsContext, useNavigationContext } from '../utils/Contexts';
+import { type Project, type Image, type Link } from '../utils/Types';
 import Title from './Title';
 
 const BASE = import.meta.env.BASE_URL;
 
 export default function ProjectDetails({ project }: { project: Project }) {
   const navigation = useNavigationContext();
+  const localeTexts = useLocaleTextsContext();
 
   function renderDescription(description: string) {
     return (
@@ -69,10 +70,10 @@ export default function ProjectDetails({ project }: { project: Project }) {
         .map((image) => renderImage(image))}
       <div className="flex justify-between w-full h-fit pt-15">
         <button onClick={navigation.prev} className="cursor-pointer">
-          | Previous |
+          |&nbsp;{localeTexts[1]}&nbsp;|
         </button>
         <button onClick={navigation.next} className="cursor-pointer">
-          | Next |
+          |&nbsp;{localeTexts[2]}&nbsp;|
         </button>
       </div>
     </div>

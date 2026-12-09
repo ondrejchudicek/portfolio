@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
 import GoUp from './GoUp';
+import { useLocaleContext } from '../utils/Contexts';
+import { Locales } from '../utils/Types';
 
 export default function Title({
   children,
@@ -8,10 +10,20 @@ export default function Title({
   children: ReactNode;
   hasBack: boolean;
 }) {
+  const locale = useLocaleContext();
+
   return (
-    <div className="pt-5 pb-15 h-fit w-full flex items-center">
-      <div className="text-4xl text-left h-fit w-[80%]">{children}</div>
-      {hasBack ? <GoUp /> : null}
+    <div className="pt-5 pb-15 h-fit w-full grid grid-cols-[1fr_12rem] items-center">
+      <div className="text-4xl text-left h-fit">{children}</div>
+      <div className="flex justify-end w-full gap-x-5">
+        <div
+          onClick={locale.toggleLocale}
+          className="h-fit w-fit cursor-pointer"
+        >
+          {locale.locale === Locales.cs ? '| CZ |' : '| EN |'}
+        </div>
+        {hasBack ? <GoUp /> : null}
+      </div>
     </div>
   );
 }

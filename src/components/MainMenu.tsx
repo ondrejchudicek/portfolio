@@ -1,14 +1,18 @@
 import ImageWithText from './ImageWithText';
 import Title from './Title';
-import { useIsMobileContext, useNavigationContext } from '../utils/Contexts';
+import {
+  useIsMobileContext,
+  useLocaleTextsContext,
+  useNavigationContext,
+} from '../utils/Contexts';
 import { ProjectsType } from '../utils/Types';
 import PrintText from './PrintText';
 
 const BASE = import.meta.env.BASE_URL;
 
 export default function MainMenu() {
-  const toPrint =
-    'I am a graphic designer, photographer and programmer and I combine my experience to build websites. I mainly focus on the complete front-end process – design, implementation, graphical and photography content and user testing. Im happy to show some of my projects.';
+  const localeTexts = useLocaleTextsContext();
+  const toPrint = localeTexts[3];
   const navigation = useNavigationContext();
   const isMobile = useIsMobileContext();
 
@@ -26,7 +30,7 @@ export default function MainMenu() {
         </div>
         <ImageWithText
           src={`${BASE}images/knezdubjan.jpg`}
-          title="| About Me |"
+          title={`| ${localeTexts[4]} |`}
           onClick={() => navigation.aboutMe()}
           tw="w-70 h-70 justify-self-end"
         />
@@ -40,19 +44,19 @@ export default function MainMenu() {
       >
         <ImageWithText
           src={`${import.meta.env.BASE_URL}images/programming.jpg`}
-          title="| Programming |"
+          title={`| ${localeTexts[5]} |`}
           onClick={() => navigation.projectList(ProjectsType.prog)}
           tw={isMobile ? 'w-70 h-70' : 'w-50 h-50'}
         />
         <ImageWithText
           src={`${import.meta.env.BASE_URL}images/gd.jpg`}
-          title="| Ghraphic Design |"
+          title={`| ${localeTexts[6]} |`}
           onClick={() => navigation.projectList(ProjectsType.gd)}
           tw={isMobile ? 'w-70 h-70' : 'w-50 h-50'}
         />
         <ImageWithText
           src={`${import.meta.env.BASE_URL}images/photo.jpg`}
-          title="| Photography |"
+          title={`| ${localeTexts[7]} |`}
           onClick={() => navigation.projectList(ProjectsType.photo)}
           tw={isMobile ? 'w-70 h-70' : 'w-50 h-50'}
         />
