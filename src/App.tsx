@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import './App.css';
 import MainMenu from './components/MainMenu';
 import ProjectList from './components/ProjectList';
@@ -13,6 +13,7 @@ import {
 } from './utils/Types';
 import { IsMobileContext, NavigationContext } from './utils/Contexts';
 import isHex from './utils/isHex';
+import interpolate from './utils/colorInterpolate';
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -26,6 +27,27 @@ function App() {
     projectIndex: null,
     bgColor: '002e0f',
   });
+
+  const [lastBGColor, setLastBGColor] = useState('002e0f');
+  const [interpolatedBGColor, setInterpolatedBGColor] = useState('002e0f');
+
+  useEffect(() => {
+    let i = 0;
+
+    const interval = setInterval(() => {
+      if (i >= 100) {
+        setLastBGColor(appState.bgColor);
+        setInterpolatedBGColor(appState.bgColor);
+        clearInterval(interval);
+      }
+      setInterpolatedBGColor(
+        interpolate(lastBGColor, appState.bgColor, i / 100),
+      );
+      i += 2;
+    }, 20);
+
+    return () => clearInterval(interval);
+  }, [appState.bgColor]);
 
   /*useEffect(() => {
     const interval = setInterval(() => {
@@ -227,7 +249,7 @@ function App() {
   }
 
   const safeBGColor = isColorSafe(appState.bgColor)
-    ? appState.bgColor
+    ? interpolatedBGColor
     : '002e0f';
 
   return (

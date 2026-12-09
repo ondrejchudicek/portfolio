@@ -1,6 +1,7 @@
 import Title from './Title';
 import { useNavigationContext } from '../utils/Contexts';
 import CopyText from './CopyText';
+import HorSpacer from './HorSpacer';
 
 export default function AboutMe() {
   const navigation = useNavigationContext();
@@ -29,7 +30,8 @@ export default function AboutMe() {
           <a href="https://is.muni.cz/th/vh8i9/">| Thesis on is.muni |</a>
         </div>
       </div>
-      <div className="text-left flex flex-col gap-y-3 pt-15">
+      <HorSpacer tw="w-[50%] h-25" />
+      <div className="text-left flex flex-col gap-y-3">
         <h2>Skills</h2>
         <p>Programming</p>
         <ul>
@@ -62,8 +64,8 @@ export default function AboutMe() {
           <li>Reaper</li>
         </ul>
       </div>
-
-      <div className="text-left flex flex-col gap-y-3 pt-10">
+      <HorSpacer tw="w-[50%] h-25" />
+      <div className="text-left flex flex-col gap-y-3">
         <h2>Contact</h2>
         <CopyText text="ondrej.chudicek@seznam.cz" />
         <CopyText text="+420605541942" />

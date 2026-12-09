@@ -8,7 +8,7 @@
         ],
         "images": [{"src": "/images/folkCostumeDB_0.jpg", "title": ""},{"src": "/images/folkCostumeDB_1.jpg", "title": ""}, {"src": "/images/folkCostumeDB_2.jpg", "title": ""}, {"src": "/images/folkCostumeDB_3.jpg", "title": "Mobile phone layout"}, {"src": "/images/folkCostumeDB_4.jpg", "title": "Scanning guide"}],
         "type": ["prog", "gd"],
-        "links": [{"url": "https://github.com/ondrejchudicek/folkCostumesDB", "title": "GitHub"}, {"url":"https://ondrejchudicek.github.io/costumePresentationAppDemo", "title": "Live Demo" }]
+        "links": [{"url": "https://github.com/ondrejchudicek/folkCostumesDB", "title": "GitHub"}, {"url":"https://ondrejchudicek.github.io/costumePresentationAppDemo/", "title": "Live Demo" }]
     },{
         "id": 1,
         "title": "Fashion MNIST Image Classifyer",
@@ -39,7 +39,7 @@
         ],
         "images": [{"src": "/images/soluna_0.jpg", "title": ""},{"src": "/images/soluna_1.jpg", "title": "Daily mode"}, {"src": "/images/soluna_2.jpg", "title": "Random geolocations"}],
         "type": ["prog", "gd"],
-        "links": [{"url": "https://staging.d2bzphrozev61d.amplifyapp.com/", "title": "Website"}, {"url": "https://github.com/ondrejchudicek/soluna", "title": "GitHub"}],
+        "links": [{"url": "https://ondrejchudicek.github.io/soluna/", "title": "Website"}, {"url": "https://github.com/ondrejchudicek/soluna", "title": "GitHub"}],
         "bgColor": "020008"
     }
 
