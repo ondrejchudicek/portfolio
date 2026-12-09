@@ -1,6 +1,5 @@
 import { useNavigationContext } from '../utils/Contexts';
 import type { Project, Image, Link } from '../utils/Types';
-import GoUp from './GoUp';
 import Title from './Title';
 
 const BASE = import.meta.env.BASE_URL;

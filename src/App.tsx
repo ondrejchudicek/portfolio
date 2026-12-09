@@ -32,6 +32,7 @@ function App() {
   const [interpolatedBGColor, setInterpolatedBGColor] = useState('002e0f');
 
   useEffect(() => {
+    if (lastBGColor === appState.bgColor) return () => {};
     let i = 0;
 
     const interval = setInterval(() => {
@@ -47,7 +48,7 @@ function App() {
     }, 20);
 
     return () => clearInterval(interval);
-  }, [appState.bgColor]);
+  }, [appState.bgColor, lastBGColor]);
 
   /*useEffect(() => {
     const interval = setInterval(() => {
@@ -146,7 +147,7 @@ function App() {
         content: Content.projectDetails,
         projectID,
         projectIndex: index,
-        bgColor: projects[index].bgColor || '',
+        bgColor: projects[index].bgColor || '002e0f',
       }));
       resetScroll();
     } else {
@@ -184,7 +185,7 @@ function App() {
         content: Content.projectDetails,
         projectID: projects[nextProjectIndex].id,
         projectIndex: nextProjectIndex,
-        bgColor: projects[nextProjectIndex].bgColor || '',
+        bgColor: projects[nextProjectIndex].bgColor || '002e0f',
       }));
       resetScroll();
     }
@@ -199,7 +200,7 @@ function App() {
         content: Content.projectDetails,
         projectID: projects[prevProjectIndex].id,
         projectIndex: prevProjectIndex,
-        bgColor: projects[prevProjectIndex].bgColor || '',
+        bgColor: projects[prevProjectIndex].bgColor || '002e0f',
       }));
       resetScroll();
     }
@@ -248,7 +249,7 @@ function App() {
     }
   }
 
-  const safeBGColor = isColorSafe(appState.bgColor)
+  const safeBGColor = isColorSafe(interpolatedBGColor)
     ? interpolatedBGColor
     : '002e0f';
 

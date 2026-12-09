@@ -2,7 +2,6 @@ import { useState } from 'react';
 import Title from './Title';
 import { useIsMobileContext, useNavigationContext } from '../utils/Contexts';
 import { ProjectsType, type Project } from '../utils/Types';
-import GoUp from './GoUp';
 
 const BASE = import.meta.env.BASE_URL;
 
