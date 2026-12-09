@@ -40,7 +40,7 @@
         "images": [{"src": "/images/soluna_0.jpg", "title": ""},{"src": "/images/soluna_1.jpg", "title": "Daily mode"}, {"src": "/images/soluna_2.jpg", "title": "Random geolocations"}],
         "type": ["prog", "gd"],
         "links": [{"url": "https://ondrejchudicek.github.io/soluna/", "title": "Website"}, {"url": "https://github.com/ondrejchudicek/soluna", "title": "GitHub"}],
-        "bgColor": "020008"
+        "bgColor": "03000c"
     }
 
 ]

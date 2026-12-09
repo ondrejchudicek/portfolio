@@ -13,9 +13,9 @@ export default function Title({
   const locale = useLocaleContext();
 
   return (
-    <div className="pt-5 pb-15 h-fit w-full grid grid-cols-[1fr_12rem] items-center">
+    <div className="pt-5 pb-15 h-fit w-full grid grid-cols-[5fr_3fr] gap-x-4 items-start">
       <div className="text-4xl text-left h-fit">{children}</div>
-      <div className="flex justify-end w-full gap-x-5">
+      <div className="flex justify-end w-full gap-x-5 gap-y-7 flex-wrap pt-2">
         <div
           onClick={locale.toggleLocale}
           className="h-fit w-fit cursor-pointer"
