@@ -73,6 +73,18 @@
         "type": ["gd"],
         "links": [],
     "bgColor": "202020"
+    },{
+        "id": 7,
+        "title": "Social media advertising",
+        "shortDescription": "",
+        "descriptions": [
+      "An Instagram post for presenting a new product. The goal was to create an informative and visually interesting post from provided materials. I chose to work with a wide format that is displayed in 4 parts for cleaner transitions and better continuity."
+        ],
+        "images": [{"src": "/images/tennis_1.jpg", "title": ""},{"src": "/images/tennis_2.jpg", "title": ""},{"src": "/images/tennis_3.jpg", "title": ""}],
+        "type": ["gd"],
+        "links": [],
+    "bgColor": "202020"
     }
+
 
 ]

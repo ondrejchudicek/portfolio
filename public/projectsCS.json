@@ -69,7 +69,18 @@
         "descriptions": [
       "Skupinový projekt - návrh UX/UI manažera hesel pro mobilní platformu zaměřeného na starší uživatele.", "Soustředili jsme se o zjednodušení každodenního používání aplikace pro méně technicky zdatné užívatele. Snažili jsem se o intuitivní rozložení, jednoduché nastavení a jasný status.", "Funkční prototyp aplikace jsme otestovali na třech dobrovolnících v rámci vzdělávacího programu na Institutu celoživitního vzdělávání MENDELU, jehož výsledkem bylo zlepšení navigace a čitelnosti."
         ],
-        "images": [{"src": "/images/keysmith_0.jpg", "title": ""},{"src": "/images/keysmith_1.jpg", "title": "Login screen and weak password warning"},{"src": "/images/keysmith_3.jpg", "title": "First sketch"}, {"src": "/images/keysmith_2.jpg", "title": "Second iteration"}],
+        "images": [{"src": "/images/keysmith_0.jpg", "title": ""},{"src": "/images/keysmith_1.jpg", "title": "Přihlášní a varování slabého hesla"},{"src": "/images/keysmith_3.jpg", "title": "První návrh"}, {"src": "/images/keysmith_2.jpg", "title": "Druhý návrh"}],
+        "type": ["gd"],
+        "links": [],
+    "bgColor": "202020"
+    },{
+        "id": 7,
+        "title": "Reklama na sociálních sítích",
+        "shortDescription": "",
+        "descriptions": [
+      "Příspěvek na Instagram určený k představení nového produktu. Cílem bylo vytvořit informativní a vizuálně zajímavý příspěvek na základě dodaných podkladů. Zvolil jsem široký formát rozdělený do čtyř částí, což zajišťuje plynulejší přechody a lepší návaznost."
+        ],
+        "images": [{"src": "/images/tennis_1.jpg", "title": ""},{"src": "/images/tennis_2.jpg", "title": ""},{"src": "/images/tennis_3.jpg", "title": ""}],
         "type": ["gd"],
         "links": [],
     "bgColor": "202020"
