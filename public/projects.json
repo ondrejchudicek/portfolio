@@ -41,6 +41,38 @@
         "type": ["prog", "gd"],
         "links": [{"url": "https://ondrejchudicek.github.io/soluna/", "title": "Website"}, {"url": "https://github.com/ondrejchudicek/soluna", "title": "GitHub"}],
         "bgColor": "03000c"
+    },{
+        "id": 4,
+        "title": "Forestation",
+        "shortDescription": "",
+        "descriptions": [
+      "Simulation of natural self-regulating growth and spreading of trees and similar plants. The user can set parameters and generate an animation in Blender.", "The plant growth speed and seed growth chance are affected by current local plant density weighed by their size (more or larger plants = slower growth and lower chance of a new plant growing), altitude and gradient/slope of the terrain. The user can also modify the terrain and the plant object."
+        ],
+        "images": [{"src": "/images/forestation_0.jpg", "title": ""},{"src": "/images/forestation_1.jpg", "title": ""}, {"src": "/images/forestation_2.jpg", "title": "Altitude and slope influence"}, {"src": "/images/forestation_3.jpg", "title": ""}],
+        "type": ["prog", "3d"],
+        "links": [{"url": "https://drive.google.com/drive/folders/1vP8SJxcW-qEfdCpzVjkgcWjjv-ljVvvV?usp=drive_link", "title": "Project files"}]
+    },{
+        "id": 5,
+        "title": "Ořešín Visual Identity",
+        "shortDescription": "",
+        "descriptions": [
+      "A proposal of a complete visual language for a small village near Brno. The design of the logo utilizes the village’s characteristic blue color and represents friendly community and close connection to nature through informal typography.It’s nickname “village where the road ends” is represented through the letter S."
+        ],
+        "images": [{"src": "/images/oresin_0.png", "title": ""},{"src": "/images/oresin_1.png", "title": ""}, {"src": "/images/oresin_2.jpg", "title": ""}, {"src": "/images/oresin_3.jpg", "title": "Village magazine"}, {"src": "/images/oresin_4.jpg", "title": ""}, {"src": "/images/oresin_5.jpg", "title": ""}, {"src": "/images/oresin_6.jpg", "title": ""}, {"src": "/images/oresin_7.jpg", "title": "Social media post"}],
+        "type": ["gd"],
+        "links": [],
+    "bgColor": "001f2d"
+    },{
+        "id": 6,
+        "title": "Keysmith",
+        "shortDescription": "",
+        "descriptions": [
+      "Team project - UX/UI design of a mobile phone password manager app for the elderly.", "The design prioritizes a simplified, user friendly approach aimed to enable the use of password managers to a wider audience. We focused on intuitive layout, ease of setup, clear status and seamless integration into daily use.", "A functional prototype of the interface was tested with 3 elderly volunteers at a computer literacy course, which resulted in a few improvements in navigation and readability."
+        ],
+        "images": [{"src": "/images/keysmith_0.jpg", "title": ""},{"src": "/images/keysmith_1.jpg", "title": "Login screen and weak password warning"},{"src": "/images/keysmith_3.jpg", "title": "First sketch"}, {"src": "/images/keysmith_2.jpg", "title": "Second iteration"}],
+        "type": ["gd"],
+        "links": [],
+    "bgColor": "202020"
     }
 
 ]

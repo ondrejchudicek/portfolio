@@ -14,7 +14,7 @@
         "title": "Klasifikátor obrázků Fashion MNIST databáze",
         "shortDescription": "",
         "descriptions": [
-            "Malá neuronová síť pro klasifikaci obrázků, vytvořená v jazyce C# od základu a bez použití pokročilých knihoven či frameworků. S využitím dvouvrstvého perceptronu se 118 tisíci váhami dosáhla přesnosti 89,9 %.", "Datová sada obsahuje 60 000 tréninkových obrázků oblečení. Každý obrázek má rozměry 28 × 28 pixelů a existuje 10 možných tříd.", "Použili jsme dvouvrstvý perceptron se 118 tisíci váhami a aktivačními funkcemi Leaky ReLU a Softmax. Trénování probíhalo pomocí stochastického gradientního sestupu v průběhu 20 epoch na rozšířené datové sadě (120 tisíc vzorků), vytvořené pomocí posunu pixelů.", "Pro optimalizace jsme využili metodu Momentum, adaptivní rychlost učení (s exponenciálním plánováním) a úbytek vah (weight decay). Implementovány byly také techniky Dropout a RMSProp, avšak nakonec nebyly použity."
+            "Malá neuronová síť pro klasifikaci obrázků, vytvořená v jazyce C# od základu a bez použití pokročilých knihoven či frameworků. S využitím dvouvrstvého perceptronu se 118 tisíci váhami dosáhla přesnosti 89,9%.", "Datová sada obsahuje 60 000 tréninkových obrázků oblečení. Každý obrázek má rozměry 28 × 28 pixelů a existuje 10 možných tříd.", "Použili jsme dvouvrstvý perceptron se 118 tisíci váhami a aktivačními funkcemi Leaky ReLU a Softmax. Trénování probíhalo pomocí stochastického gradientního sestupu v průběhu 20 epoch na rozšířené datové sadě (120 tisíc vzorků), vytvořené pomocí posunu pixelů.", "Pro optimalizace jsme využili metodu Momentum, adaptivní rychlost učení (s exponenciálním plánováním) a úbytek vah (weight decay). Implementovány byly také techniky Dropout a RMSProp, avšak nakonec nebyly použity."
         ],
         "images": [{"src": "/images/NN_0.jpg", "title": ""},{"src": "/images/NN_1.png", "title": ""}, {"src": "/images/NN_2.png", "title": ""}],
         "type": ["prog"],
@@ -41,6 +41,38 @@
         "type": ["prog", "gd"],
         "links": [{"url": "https://ondrejchudicek.github.io/soluna/", "title": "Ukázka"}, {"url": "https://github.com/ondrejchudicek/soluna", "title": "GitHub"}],
         "bgColor": "03000c"
+    },{
+        "id": 4,
+        "title": "Forestation",
+        "shortDescription": "",
+        "descriptions": [
+      "Simulace přírodního samoregulovaného růstu stromů a podobných rostlin. Uživatel může zvolit parametry a vygenerovat animaci v Blenderu.", "Rychlost růstu a šance růstu nových rostlin je ovlivněna lokální hustotou nynějších rostlin, váženou jejich velikostí (více nebo větší rostliny = pomalejší růst a nižší šance růstu nové rostliny) a také nadmořskou výškou a sklonem terénu. Uživatel může také upravit tvar terénu a modelu rostliny."
+        ],
+        "images": [{"src": "/images/forestation_0.jpg", "title": ""},{"src": "/images/forestation_1.jpg", "title": ""}, {"src": "/images/forestation_2.jpg", "title": "Vliv nadmořské víšky a sklonu"}, {"src": "/images/forestation_3.jpg", "title": ""}],
+        "type": ["prog", "3d"],
+        "links": [{"url": "https://drive.google.com/drive/folders/1vP8SJxcW-qEfdCpzVjkgcWjjv-ljVvvV?usp=drive_link", "title": "Soubory projektu"}]
+    },{
+        "id": 5,
+        "title": "Vizuální identita Ořešína",
+        "shortDescription": "",
+        "descriptions": [
+      "Návrh kompletního stylu pro malou vesnici u Brna. Logo vyžívá její charakteristické modré barvy a reprezentuje přátelskou komunitu a těsné spojení s přírodou pomocí neformální typografie. Její přezdívka “vesnice kde končí cesta” je vyjádřena v písmenu S."
+        ],
+        "images": [{"src": "/images/oresin_0.png", "title": ""},{"src": "/images/oresin_1.png", "title": ""}, {"src": "/images/oresin_2.jpg", "title": ""}, {"src": "/images/oresin_3.jpg", "title": "Obecní časopis"}, {"src": "/images/oresin_4.jpg", "title": ""}, {"src": "/images/oresin_5.jpg", "title": ""}, {"src": "/images/oresin_6.jpg", "title": ""}, {"src": "/images/oresin_7.jpg", "title": "Příspěvek na sociální média"}],
+        "type": ["gd"],
+        "links": [],
+    "bgColor": "001f2d"
+    },{
+        "id": 6,
+        "title": "Keysmith",
+        "shortDescription": "",
+        "descriptions": [
+      "Skupinový projekt - návrh UX/UI manažera hesel pro mobilní platformu zaměřeného na starší uživatele.", "Soustředili jsme se o zjednodušení každodenního používání aplikace pro méně technicky zdatné užívatele. Snažili jsem se o intuitivní rozložení, jednoduché nastavení a jasný status.", "Funkční prototyp aplikace jsme otestovali na třech dobrovolnících v rámci vzdělávacího programu na Institutu celoživitního vzdělávání MENDELU, jehož výsledkem bylo zlepšení navigace a čitelnosti."
+        ],
+        "images": [{"src": "/images/keysmith_0.jpg", "title": ""},{"src": "/images/keysmith_1.jpg", "title": "Login screen and weak password warning"},{"src": "/images/keysmith_3.jpg", "title": "First sketch"}, {"src": "/images/keysmith_2.jpg", "title": "Second iteration"}],
+        "type": ["gd"],
+        "links": [],
+    "bgColor": "202020"
     }
 
 ]
