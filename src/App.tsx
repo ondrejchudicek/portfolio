@@ -64,7 +64,7 @@ const textsEN = [
   'Back',
   'Previous',
   'Next',
-  'I am a programmer, graphic designer and photographer and I combine my experience to build websites. I mainly focus on the complete front-end process – design, implementation, graphical and photography content and user testing. Im happy to show some of my projects.',
+  'I am a programmer, graphic designer and photographer and I combine my experience to build websites. I mainly focus on the complete front-end process – design, implementation, graphic and photographic content and user testing. Im happy to show some of my projects.',
   'About Me',
   'Programming',
   'Graphic Design',

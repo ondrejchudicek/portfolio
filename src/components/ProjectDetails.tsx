@@ -52,14 +52,8 @@ export default function ProjectDetails({ project }: { project: Project }) {
   return (
     <div className="w-full max-w-200 h-fit flex flex-col p-(--padding)">
       <Title hasBack={true}>{project.title}</Title>
-      <div className="w-full h-fit pb-15 overflow-hidden flex justify-center">
-        <img
-          src={`${BASE}${project.images[0].src}`}
-          alt=""
-          className="w-full h-auto object-cover"
-          loading="lazy"
-        />
-      </div>
+      {project.images.length > 0 ? renderImage(project.images[0]) : null}
+      <div className="h-15"></div>
       {project.descriptions.map((description) =>
         renderDescription(description),
       )}
@@ -68,7 +62,7 @@ export default function ProjectDetails({ project }: { project: Project }) {
       {project.images
         .slice(1, project.images.length)
         .map((image) => renderImage(image))}
-      <div className="flex justify-between w-full h-fit pt-15">
+      <div className="flex justify-between w-full h-fit pt-15 pb-10">
         <button onClick={navigation.prev} className="cursor-pointer">
           |&nbsp;{localeTexts[1]}&nbsp;|
         </button>

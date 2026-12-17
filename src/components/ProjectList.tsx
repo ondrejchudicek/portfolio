@@ -21,6 +21,7 @@ function Card({
   tw?: string;
 }) {
   const [isHovered, setIsHovered] = useState(false);
+  const isMobile = useIsMobileContext();
 
   return (
     <div
@@ -30,11 +31,11 @@ function Card({
       className={`relative w-full aspect-square p-4 gap-y-5 cursor-pointer ${tw}`}
     >
       <div
-        className={`absolute inset-0 bg-cover bg-center ${isHovered ? 'brightness-30' : ''}`}
+        className={`absolute inset-0 bg-cover bg-center ${isHovered || isMobile ? 'brightness-30' : ''}`}
         style={{ backgroundImage: `url(${BASE}${image})` }}
       />{' '}
       <div className="relative w-full h-full z-10 flex flex-col justify-center text-2xl text-center overflow-hidden">
-        {isHovered && title}
+        {(isHovered || isMobile) && title}
       </div>
     </div>
   );

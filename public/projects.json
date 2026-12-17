@@ -6,7 +6,7 @@
         "descriptions": [
             "An interactive platform for presenting and sharing 3D scans of folk costumes, serving as a database for preserving cultural heritage. The project included the design and implementation of the application including the UI design, images and photogrammetry scans.", "The app was originally implemented using vanilla JS, CSS, Express.js and Three.js. I later rebuilt it using React, TS, Tailwind, R3F, Nest.js and PostgreSQL to improve scalability and maintainability. The application was tested on 5 people using an interview, which lead to improvements in intuitive navigation.", "The primary function is displaying costumes. Users can select a model, examine it freely, and toggle the visibility of individual components. The platform also includes interface for uploading new models and a concise tutorial covering the scanning and processing workflow.", "A key part of the project was optimizing the scanning process for common equipment. I conducted a study comparing various techniques and their variables to determine how to achieve the highest-quality scans possible. The scans were reconstructed in RealityScan and the final models were further processed in a 3D software to correct alignment and lighting." 
         ],
-        "images": [{"src": "/images/folkCostumeDB_0.jpg", "title": ""},{"src": "/images/folkCostumeDB_1.jpg", "title": ""}, {"src": "/images/folkCostumeDB_2.jpg", "title": ""}, {"src": "/images/folkCostumeDB_3.jpg", "title": "Mobile phone layout"}, {"src": "/images/folkCostumeDB_4.jpg", "title": "Scanning guide"}],
+        "images": [{"src": "/images/folkCostumeDB_0.jpg", "title": ""},{"src": "/images/folkCostumeDB_1.jpg", "title": ""}, {"src": "/images/folkCostumeDB_2.jpg", "title": "Upload interface"}, {"src": "/images/folkCostumeDB_3.jpg", "title": "Mobile phone layout"}, {"src": "/images/folkCostumeDB_4.jpg", "title": "Scanning guide"}],
         "type": ["prog", "gd"],
         "links": [{"url": "https://github.com/ondrejchudicek/folkCostumesDB", "title": "GitHub"}, {"url":"https://ondrejchudicek.github.io/costumePresentationAppDemo/", "title": "Live Demo" }]
     },{
@@ -61,7 +61,7 @@
         "images": [{"src": "/images/oresin_0.png", "title": ""},{"src": "/images/oresin_1.png", "title": ""}, {"src": "/images/oresin_2.jpg", "title": ""}, {"src": "/images/oresin_3.jpg", "title": "Village magazine"}, {"src": "/images/oresin_4.jpg", "title": ""}, {"src": "/images/oresin_5.jpg", "title": ""}, {"src": "/images/oresin_6.jpg", "title": ""}, {"src": "/images/oresin_7.jpg", "title": "Social media post"}],
         "type": ["gd"],
         "links": [],
-    "bgColor": "001f2d"
+        "bgColor": "001f2d"
     },{
         "id": 6,
         "title": "Keysmith",
@@ -72,7 +72,7 @@
         "images": [{"src": "/images/keysmith_0.jpg", "title": ""},{"src": "/images/keysmith_1.jpg", "title": "Login screen and weak password warning"},{"src": "/images/keysmith_3.jpg", "title": "First sketch"}, {"src": "/images/keysmith_2.jpg", "title": "Second iteration"}],
         "type": ["gd"],
         "links": [],
-    "bgColor": "202020"
+        "bgColor": "202020"
     },{
         "id": 7,
         "title": "Social media advertising",
@@ -83,7 +83,47 @@
         "images": [{"src": "/images/tennis_1.jpg", "title": ""},{"src": "/images/tennis_2.jpg", "title": ""},{"src": "/images/tennis_3.jpg", "title": ""}],
         "type": ["gd"],
         "links": [],
-    "bgColor": "202020"
+        "bgColor": "202020"
+    },{
+        "id": 8,
+        "title": "Logo Kněždub",
+        "shortdescription": "",
+        "descriptions": [
+            "My design process shown on a logo for a village in south moravia. The final design represents an inviting community that strives to preserve its historical heritage through folk events and songs."
+        ],
+        "images": [{"src": "/images/knezdub_0.png", "title": ""},{"src": "/images/knezdub_1.jpg", "title": "Sketches"},{"src": "/images/knezdub_2.jpg", "title": "Sketches"},{"src": "/images/knezdub_3.png", "title": "Expanding chosen designs"},{"src": "/images/knezdub_4.png", "title": "Expanding chosen designs"},{"src": "/images/knezdub_5.png", "title": "Expanding chosen designs"},{"src": "/images/knezdub_6.png", "title": "Final design on dark background"}],
+        "type": ["gd"],
+        "links": [],
+        "bgColor": ""
+    },{
+        "id": 9,
+        "title": "Vintage event materials",
+        "shortdescription": "",
+        "descriptions": [
+        "Proposal for a promotion of a traditional vintage event in Strážnice. The design prioritizes legibility through asymmetry and hierarchy, incorporates the event’s motto: ”tradition that connects”, and a graphic element that is animated for the use on social platforms. The layout has been adapted to work correctly in various formats.", "The first design would be used on social media posts."],
+        "images": [{"src": "/images/vinobrani_1.jpg", "title": ""},{"src": "/images/vinobrani_0.jpg", "title": "A4 poster"},{"src": "/images/vinobrani_2.jpg", "title": "Horizontal digital panel"},{"src": "/images/vinobrani_3.jpg", "title": "Vertical digital panel"}],
+        "type": ["gd"],
+        "links": [],
+        "bgColor": ""
+    },{
+        "id": 10,
+        "title": "Event banner",
+        "shortdescription": "",
+        "descriptions": [
+        "Excercise designs of a banner for event advertisement used in online media and a conference rollup for a software company. Both designs respect the companys visual identity manual and incorporate its secondary graphics."],
+        "images": [{"src": "/images/paloalto_0.jpg", "title": ""},{"src": "/images/paloalto_1.jpg", "title": ""}],
+        "type": ["gd"],
+        "links": [],
+        "bgColor": ""
+    },{
+        "id": 11,
+        "title": "Music evening in Kafé v Kině",
+        "shortdescription": "",
+        "descriptions": [],
+        "images": [{"src": "/images/kafe_0.jpg", "title": ""},{"src": "/images/kafe_3.jpg", "title": ""},{"src": "/images/kafe_11.jpg", "title": ""},{"src": "/images/kafe_4.jpg", "title": ""},{"src": "/images/kafe_7.jpg", "title": ""},{"src": "/images/kafe_9.jpg", "title": ""},{"src": "/images/kafe_6.jpg", "title": ""},{"src": "/images/kafe_5.jpg", "title": ""},{"src": "/images/kafe_2.jpg", "title": ""},{"src": "/images/kafe_1.jpg", "title": ""},{"src": "/images/kafe_8.jpg", "title": ""},{"src": "/images/kafe_10.jpg", "title": ""}],
+        "type": ["photo"],
+        "links": [],
+        "bgColor": "110500"
     }
 
 

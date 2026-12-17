@@ -6,7 +6,7 @@
         "descriptions": [
             "Interaktivní platforma pro prezentaci a sdílení 3D skenů lidových krojů, která slouží jako databáze pro uchování kulturního dědictví. Projekt zahrnoval návrh a realizaci aplikace, včetně designu uživatelského rozhraní, obrazových podkladů a fotogrammetrických skenů.", "Aplikace byla původně vytvořena s využitím čistého JavaScriptu, CSS, Express.js a Three.js. Později jsem ji přepracoval pomocí technologií React, TS, Tailwind, R3F, Nest.js a PostgreSQL, abych zlepšil její škálovatelnost a udržovatelnost. Aplikace byla testována na 5 uživatelích formou rozhovoru, což vedlo k vylepšení intuitivnosti navigace.", "Hlavní funkcí je zobrazování kostýmů. Uživatelé si mohou vybrat model, libovolně si jej prohlédnout a zapínat či vypínat viditelnost jednotlivých částí. Platforma rovněž obsahuje rozhraní pro nahrávání nových modelů a stručný návod, který popisuje postup skenování a zpracování.", "Klíčovou součástí projektu byla optimalizace procesu skenování s využitím běžně dostupného vybavení. Provedl jsem studii, v níž jsem porovnal různé techniky a jejich parametry, abych zjistil, jak dosáhnout skenů v co nejvyšší možné kvalitě. Skeny byly rekonstruovány v aplikaci RealityScan a výsledné modely následně zpracovány v 3D softwaru, kde došlo k úpravě zarovnání a osvětlení." 
         ],
-        "images": [{"src": "/images/folkCostumeDB_0.jpg", "title": ""},{"src": "/images/folkCostumeDB_1.jpg", "title": ""}, {"src": "/images/folkCostumeDB_2.jpg", "title": ""}, {"src": "/images/folkCostumeDB_3.jpg", "title": "Uživatelské prostředí na mobilním telefonu"}, {"src": "/images/folkCostumeDB_4.jpg", "title": "Návod k procesu skenování"}],
+        "images": [{"src": "/images/folkCostumeDB_0.jpg", "title": ""},{"src": "/images/folkCostumeDB_1.jpg", "title": ""}, {"src": "/images/folkCostumeDB_2.jpg", "title": "Panel pro nahrání kroje"}, {"src": "/images/folkCostumeDB_3.jpg", "title": "Uživatelské prostředí na mobilním telefonu"}, {"src": "/images/folkCostumeDB_4.jpg", "title": "Návod k procesu skenování"}],
         "type": ["prog", "gd"],
         "links": [{"url": "https://github.com/ondrejchudicek/folkCostumesDB", "title": "GitHub"}, {"url":"https://ondrejchudicek.github.io/costumePresentationAppDemo/", "title": "Funkční ukázka" }]
     },{
@@ -61,7 +61,7 @@
         "images": [{"src": "/images/oresin_0.png", "title": ""},{"src": "/images/oresin_1.png", "title": ""}, {"src": "/images/oresin_2.jpg", "title": ""}, {"src": "/images/oresin_3.jpg", "title": "Obecní časopis"}, {"src": "/images/oresin_4.jpg", "title": ""}, {"src": "/images/oresin_5.jpg", "title": ""}, {"src": "/images/oresin_6.jpg", "title": ""}, {"src": "/images/oresin_7.jpg", "title": "Příspěvek na sociální média"}],
         "type": ["gd"],
         "links": [],
-    "bgColor": "001f2d"
+        "bgColor": "001f2d"
     },{
         "id": 6,
         "title": "Keysmith",
@@ -72,7 +72,7 @@
         "images": [{"src": "/images/keysmith_0.jpg", "title": ""},{"src": "/images/keysmith_1.jpg", "title": "Přihlášní a varování slabého hesla"},{"src": "/images/keysmith_3.jpg", "title": "První návrh"}, {"src": "/images/keysmith_2.jpg", "title": "Druhý návrh"}],
         "type": ["gd"],
         "links": [],
-    "bgColor": "202020"
+        "bgColor": "202020"
     },{
         "id": 7,
         "title": "Reklama na sociálních sítích",
@@ -83,7 +83,47 @@
         "images": [{"src": "/images/tennis_1.jpg", "title": ""},{"src": "/images/tennis_2.jpg", "title": ""},{"src": "/images/tennis_3.jpg", "title": ""}],
         "type": ["gd"],
         "links": [],
-    "bgColor": "202020"
+        "bgColor": "202020"
+    },{
+        "id": 8,
+        "title": "Logo Kněždub",
+        "shortdescription": "",
+        "descriptions": [
+            "Kompletní proces návrhu loga pro vesnici na jihu Moravy. Finální design se snaží reprezentovat přátelskou komunitu, která se snaží o udržování kulturního dědictví v písních a zvycích."
+        ],
+        "images": [{"src": "/images/knezdub_0.png", "title": ""},{"src": "/images/knezdub_1.jpg", "title": "Koncepty"},{"src": "/images/knezdub_2.jpg", "title": "Koncepty"},{"src": "/images/knezdub_3.png", "title": "Rozpracovaní vybraných návrhů"},{"src": "/images/knezdub_4.png", "title": "Rozpracovaní vybraných návrhů"},{"src": "/images/knezdub_5.png", "title": "Rozpracovaní vybraných návrhů"},{"src": "/images/knezdub_6.png", "title": "Finální design na tmavém pozadí"}],
+        "type": ["gd"],
+        "links": [],
+        "bgColor": ""
+    },{
+        "id": 9,
+        "title": "Vinobraní Strážnice",
+        "shortdescription": "",
+        "descriptions": [
+        "Návrh propagačních materiálů pro tradiční vinobraní ve Strážnici. Prioritizoval jsem čitelnost za pomocí asymetrie a jasné hierarchie. Také jsem zakomponoval motto akce: ”tradice která spojuje” a grafický prvek který je animovaný pro použití v digitálních médiích. Návrh byl přizpůsoben různým formátům.", "Ůvodní design slouží pro příspěvek na sociální sítě."] ,
+        "images": [{"src": "/images/vinobrani_1.jpg", "title": ""},{"src": "/images/vinobrani_0.jpg", "title": "Plakát A4"},{"src": "/images/vinobrani_2.jpg", "title": "Pro horizontální informační panel"},{"src": "/images/vinobrani_3.jpg", "title": "Pro vertikální informační panel"}],
+        "type": ["gd"],
+        "links": [],
+        "bgColor": ""
+    },{
+        "id": 10,
+        "title": "Banner pro konferenci",
+        "shortdescription": "",
+        "descriptions": [
+        "Návrh banneru na propagaci firemní akce a konferenčního rollupu pro softwarovou společnost. Oba designy respektují firemní vizuální manuál a zahrnují její skundární grafiku."],
+        "images": [{"src": "/images/paloalto_0.jpg", "title": ""},{"src": "/images/paloalto_1.jpg", "title": ""}],
+        "type": ["gd"],
+        "links": [],
+        "bgColor": ""
+    },{
+        "id": 11,
+        "title": "Hudební večer v Kafé v Kině",
+        "shortdescription": "",
+        "descriptions": [],
+        "images": [{"src": "/images/kafe_0.jpg", "title": ""},{"src": "/images/kafe_3.jpg", "title": ""},{"src": "/images/kafe_11.jpg", "title": ""},{"src": "/images/kafe_4.jpg", "title": ""},{"src": "/images/kafe_7.jpg", "title": ""},{"src": "/images/kafe_9.jpg", "title": ""},{"src": "/images/kafe_6.jpg", "title": ""},{"src": "/images/kafe_5.jpg", "title": ""},{"src": "/images/kafe_2.jpg", "title": ""},{"src": "/images/kafe_1.jpg", "title": ""},{"src": "/images/kafe_8.jpg", "title": ""},{"src": "/images/kafe_10.jpg", "title": ""}],
+        "type": ["photo"],
+        "links": [],
+        "bgColor": "110500"
     }
 
 ]
